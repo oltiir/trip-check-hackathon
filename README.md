@@ -46,6 +46,9 @@ Three rules behind it: **GPS is the truth** (a device in the bus; riders only as
 
 ### Screens
 
+![Live map, full screen: every bus on the route, the next one to the rider's stop with its stops and arrival time](screenshots/live-map-fullscreen.png)
+*The live map full screen on desktop: every bus on the route, and the one that reaches your stop next.*
+
 | | |
 |---|---|
 | ![Rider page](screenshots/rider-page.png) Rider page (desktop) | ![Weekly cases](screenshots/weekly-cases.png) Weekly cases (staff) |
