@@ -7,6 +7,13 @@ Riders follow our timetable to the station and the bus does not come. Since May 
 
 ▶ **Watch first:** [`media/story.mp4`](media/story.mp4) (2 min, one real case) · [`media/demo.mp4`](media/demo.mp4) (plain click-through of the prototype)
 
+<p align="center">
+  <img src="screenshots/phone-live-map.png" width="300" alt="Live map on a phone: the next bus to the rider's stop, 5 min late, its stops and arrival time">
+  &nbsp;&nbsp;
+  <img src="screenshots/phone-results.png" width="300" alt="Travel results on a phone with a live status on each departure">
+  <br><em>What a rider sees on the phone: the live map of every bus on the route, and the timetable with a live status on each departure.</em>
+</p>
+
 ## What the data showed
 
 All from the Travel data warehouse (`dw_travel`, read-only, counts per trip and day, no customer data).
@@ -30,9 +37,9 @@ Three rules behind it: **GPS is the truth** (a device in the bus; riders only as
 
 | | |
 |---|---|
-| ![Rider page](screenshots/1-rider-page.png) Rider page | ![Weekly cases](screenshots/2-weekly-cases.png) Weekly cases |
-| ![Live board](screenshots/3-live-board.png) Live board | ![Proof](screenshots/4-proof.png) Proof from real data |
-| ![Driver link](screenshots/5-driver-link.png) Driver link | ![Road](screenshots/6-road.png) Road view |
+| ![Rider page](screenshots/rider-page.png) Rider page (desktop) | ![Weekly cases](screenshots/weekly-cases.png) Weekly cases (staff) |
+| ![Live board](screenshots/live-board.png) Live board (staff) | ![Proof](screenshots/proof.png) Proof from real data |
+| ![Road](screenshots/road.png) Road view (staff) | ![Driver link](screenshots/driver-link.png) Driver link (one button) |
 
 ## Run it
 
@@ -43,7 +50,7 @@ cd prototype
 python3 server.py
 ```
 
-Then open http://127.0.0.1:8770/rider.html, `staff.html`, `driver.html` and `demo.html` (the remote control for the demo clock, buses and riders). `prototype/index.html` (cases and proof) also opens straight from the file. Details and tests: [`prototype/README.md`](prototype/README.md).
+Then open http://127.0.0.1:8770/rider.html, `staff.html`, `driver.html` and `demo.html` (the remote control for the demo clock, buses and riders). To see the live map, press **Map of all buses** on the rider page, then **Demo: put 3 real trips on the road**. For the phone view, make the window narrow or open `rider.html?where=mall&rider=viewer`. `prototype/index.html` (cases and proof) also opens straight from the file. Details and tests: [`prototype/README.md`](prototype/README.md).
 
 ## Real vs simulated
 
