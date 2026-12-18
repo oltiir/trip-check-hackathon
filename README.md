@@ -16,6 +16,19 @@ Riders follow our timetable to the station and the bus does not come. Since May 
   <br><em>What a rider sees: every bus on the route on a live map, and the timetable with a live status on each departure.</em>
 </p>
 
+## Our focus: trust first
+
+The goal is rider trust: **make Gjirafa Travel the source of truth for every bus in Kosovo**, the place people check because it is right. That has to come before the next steps, a Travel app and making every Kosovo line bookable online. Nobody installs an app or pays in advance for a bus they are not sure will come.
+
+Today the audience is there but the trust is not: in Kosovo **3 in 10,000** people who search a trip buy a ticket; in Albania it is **4 in 100**.
+
+How we see it, step by step:
+
+1. **Every report counts.** Rider reports become a weekly list of trips to fix; staff fix the days and times. *(now, no new code)*
+2. **Every bus on the map.** Bus devices show riders whether their bus is really coming; riders fill in where a bus sends nothing.
+3. **Line by line, all of Kosovo.** Each line becomes one riders can rely on, until Travel is the timetable people trust.
+4. **Then the next step is simple:** the Travel app and online booking on every line, built on times riders already believe.
+
 ## What the data showed
 
 All from the Travel data warehouse (`dw_travel`, read-only, counts per trip and day, no customer data).
@@ -108,7 +121,7 @@ python3 server.py
 
 ## Money, honestly
 
-- Wrong times cost under **€100 a month** in measurable losses today, so **no euro gain is claimed**. The value is trust: riders need reliable times before Kosovo bookings and a Travel app can grow (brief 9).
+- Wrong times cost under **€100 a month** in measurable losses today, so **no euro gain is claimed**. The value is the trust that online booking and the Travel app need (see *Our focus*).
 - Costs: about **8 developer-weeks** for the rider status, device feed and driver page; a device trial on the 5 most-reported operators (22+ buses) at **€946–1,122**; about **€200 a month** to run.
 - The first measured effect comes from a 4-week holdout: half of the repeatedly reported weekend departures acted on, half left alone.
 
