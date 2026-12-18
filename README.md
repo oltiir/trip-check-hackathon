@@ -33,6 +33,17 @@ All from the Travel data warehouse (`dw_travel`, read-only, counts per trip and 
 
 Three rules behind it: **GPS is the truth** (a device in the bus; riders only as fallback), **staff only approve** (the logic proposes, nobody is told to call anyone), **no fix waits for an operator**.
 
+### On the phone
+
+<p align="center">
+  <img src="screenshots/phone-trip-details.png" width="250" alt="Trip details: where I am waiting, report heavy traffic or an accident, bus state live 5 min late from the bus device">
+  &nbsp;
+  <img src="screenshots/phone-stops.png" width="250" alt="Stops timeline: left Prizren 13:04, left Suharekë 13:39, the bus is here, about 14:45 at Prishtina Mall">
+  &nbsp;
+  <img src="screenshots/phone-no-signal.png" width="250" alt="A bus with no device: No live position, timetable only, state No information">
+  <br><em>Trip details with road reports from riders · where the bus is, stop by stop · a bus with no device says so plainly instead of guessing.</em>
+</p>
+
 ### Screens
 
 | | |
