@@ -1,0 +1,170 @@
+/* Travel ADMIN look (TRAVEL-DESIGN.md section 9). Shared by index.html and live.html.
+   Values from Travel.Admin: system font, 14px controls, 8px radius, 1px rings, 64px header, 320px sidebar.
+   Primary is #f15b2d, as the real admin compiles it (section 9.0: the app overrides the preset's blue).
+   Fills, bars, rings and markers use it exactly; small coloured text uses --adm-ink-blue (#C94420, 4.6:1). */
+:root {
+  --adm-primary: #f15b2d; --adm-ink-blue: #C94420; --adm-blue-100: #FEF4F1;
+  --adm-main: #052D61; --adm-sec: #667C99; --adm-tert: #A3B0C2; --adm-stroke: #E0E5EB; --adm-bg: #F6F7F9;
+  --adm-text: #2c2c2c; --adm-neutral: #6E6E6E; --adm-g200: #EAEAEA; --adm-g100: #F5F5F5; --adm-g50: #FAFAFA; --adm-g300: #E2E2E2; --adm-g500: #B3B3B3; --adm-g700: #4B4B4B;
+  --adm-red: #C53039; --adm-shadow: 0 1px 3px 0 rgb(0 0 0 / .1), 0 1px 2px -1px rgb(0 0 0 / .1);
+  --adm-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+body.adm { margin: 0; font: 400 16px/1.5 var(--adm-font); color: var(--adm-text); background: #fff; -webkit-font-smoothing: antialiased; }
+body.adm *, body.adm *::before, body.adm *::after { box-sizing: border-box; }
+body.adm :where(h1, h2, h3, h4, p, figure, ul) { margin: 0; }
+body.adm :where(button, input, select) { font: inherit; font-size: 14px; color: inherit; }
+body.adm :focus-visible { outline: 2px solid var(--adm-primary); outline-offset: 2px; }
+body.adm svg.ico { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- prototype chrome ---------- */
+.proto-bar { position: sticky; top: 0; z-index: 40; min-height: 40px; display: flex; align-items: center; gap: 16px; padding: 0 16px;
+  background: #1E1E36; color: #fff; font: 400 13px/1.3 var(--adm-font); }
+.proto-name { font-weight: 600; white-space: nowrap; }
+.proto-seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: 8px; background: rgb(255 255 255 / .1); white-space: nowrap; }
+.proto-seg a { color: #fff; text-decoration: none; padding: 3px 10px; border-radius: 6px; }
+.proto-seg a:hover { background: rgb(255 255 255 / .15); }
+.proto-seg a.on { background: #fff; color: #1E1E36; font-weight: 600; }
+.proto-bar .proto-note { color: #C9CBD6; min-width: 0; }
+.proto-clock { margin-left: auto; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.proto-clock time, .proto-clock .t { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; margin-right: 4px; }
+.proto-clock button { padding: 2px 8px; border-radius: 6px; border: 1px solid rgb(255 255 255 / .3); background: transparent; color: #fff; font-size: 12px; cursor: pointer; }
+.proto-clock button:hover { background: rgb(255 255 255 / .15); }
+.proto-clock button[aria-pressed="true"] { background: #fff; color: #1E1E36; }
+@media (max-width: 719px) { .proto-bar { flex-wrap: wrap; row-gap: 4px; padding: 6px 12px; } .proto-bar .proto-note { flex-basis: 100%; order: 3; } }
+
+/* ---------- shell: header 64px, sidebar 320px, main p-7 ---------- */
+.adm-top { position: sticky; top: 0; z-index: 30; height: 64px; display: flex; align-items: center; justify-content: space-between; background: #fff; box-shadow: var(--adm-shadow); padding-right: 32px; }
+.adm-logo { width: 320px; flex: none; display: flex; align-items: center; padding-left: 20px; }
+.adm-logo img { width: 150px; height: auto; display: block; }
+.adm-crumb { font-size: 16px; }
+.adm-crumb small { display: block; font-size: 13px; }
+.adm-crumb small b { color: var(--adm-ink-blue); font-weight: 600; }
+.adm-shell { display: grid; grid-template-columns: 320px minmax(0, 1fr); align-items: start; }
+.adm-side { position: sticky; top: 64px; height: calc(100vh - 64px); overflow-y: auto; border-right: 1px solid var(--adm-g200); padding-top: 20px; background: #fff; }
+.adm-nav { list-style: none; margin: 0; padding: 0 0 0 12px; }
+.adm-nav-group { padding: 16px 20px 4px; font-size: 12px; font-weight: 600; letter-spacing: .025em; text-transform: uppercase; color: var(--adm-neutral); }
+.adm-nav li:first-child.adm-nav-group, .adm-nav > .adm-nav-group:first-child { padding-top: 0; }
+.adm-nav a { position: relative; display: flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 8px 0 0 8px; color: var(--adm-g700); text-decoration: none; font-size: 16px; white-space: nowrap; transition: background-color .15s; }
+.adm-nav a:hover { background: var(--adm-g200); }
+.adm-nav a svg, .adm-nav a .ico { width: 20px; height: 20px; margin-right: 20px; flex: none; }
+.adm-nav a.on { color: var(--adm-ink-blue); }
+.adm-nav a.on::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 3px; border-radius: 4px 0 0 4px; background: var(--adm-primary); }
+.adm-main { padding: 28px; min-width: 0; }
+.adm-title { font-size: 20px; line-height: 30px; font-weight: 600; color: var(--adm-text); }
+.adm-sub { font-size: 14px; color: var(--adm-neutral); margin-top: 2px; max-width: 900px; }
+.adm-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+@media (max-width: 959px) {
+  .adm-top { padding-right: 16px; } .adm-logo { width: auto; padding-left: 12px; margin-right: 12px; } .adm-logo img { width: 120px; }
+  .adm-shell { grid-template-columns: minmax(0, 1fr); }
+  .adm-side { position: sticky; top: 64px; z-index: 20; height: auto; border-right: 0; border-bottom: 1px solid var(--adm-g200); padding: 0; overflow-x: auto; }
+  .adm-nav { display: flex; padding: 0 8px; }
+  .adm-nav-group { display: none; }
+  .adm-nav a { height: 44px; padding: 0 12px; border-radius: 0; font-size: 14px; }
+  .adm-nav a svg, .adm-nav a .ico { width: 16px; height: 16px; margin-right: 8px; }
+  .adm-nav a.on::after { left: 0; right: 0; top: auto; width: auto; height: 3px; border-radius: 4px 4px 0 0; }
+  .adm-main { padding: 12px; }
+}
+@media (max-width: 719px) { .adm-top { top: 0; position: relative; } .adm-side { top: 0; } .adm-crumb { display: none; } }
+
+/* ---------- buttons: px-4 py-2 14px/18px bold, radius 8 ---------- */
+.adm-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 16px; border-radius: 8px; border: 1px solid transparent;
+  font: 700 14px/18px var(--adm-font); color: var(--adm-text); background: transparent; cursor: pointer; text-decoration: none; white-space: nowrap; transition: background-color .3s, opacity .3s; }
+.adm-btn.primary { background: var(--adm-primary); color: #fff; }
+.adm-btn.primary:hover { background: rgb(241 91 45 / .9); }
+.adm-btn.outline { border-color: var(--adm-ink-blue); color: var(--adm-ink-blue); background: #fff; }
+.adm-btn.outline:hover { background: var(--adm-blue-100); }
+.adm-btn.danger { background: var(--adm-red); color: #fff; }
+.adm-btn.danger:hover { background: rgb(197 48 57 / .9); }
+.adm-btn.ghost { border-color: var(--adm-g200); background: #fff; }
+.adm-btn.ghost:hover { background: var(--adm-g50); }
+.adm-btn.sm { padding: 5px 12px; font-size: 13px; line-height: 18px; }
+.adm-btn:disabled { opacity: .7; }
+.adm-btn svg { width: 16px; height: 16px; }
+
+/* ---------- inputs: 1px ring #E0E5EB, hover #B3B3B3, focus primary ---------- */
+.adm-input, .adm-select { font: 400 14px/18px var(--adm-font); color: var(--adm-text); background: #fff; border: 0; border-radius: 8px; padding: 9px 12px;
+  box-shadow: 0 0 0 1px var(--adm-stroke); outline: none; transition: box-shadow .3s; appearance: none; -webkit-appearance: none; }
+.adm-select { padding-right: 32px; cursor: pointer; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232c2c2c'%3E%3Cpath fill-rule='evenodd' d='M12.53 16.28a.75.75 0 0 1-1.06 0l-7.5-7.5a.75.75 0 0 1 1.06-1.06L12 14.69l6.97-6.97a.75.75 0 1 1 1.06 1.06l-7.5 7.5z' clip-rule='evenodd'/%3E%3C/svg%3E") no-repeat right 14px center / 12px 12px; }
+.adm-input:hover, .adm-select:hover { box-shadow: 0 0 0 1px var(--adm-g500); }
+.adm-input:focus, .adm-select:focus { box-shadow: 0 0 0 1px var(--adm-primary); }
+.adm-input:focus-visible, .adm-select:focus-visible { outline: 2px solid var(--adm-primary); outline-offset: 2px; }
+.adm-input::placeholder { color: #8E8E8E; }
+
+/* ---------- Box: rounded-lg border gray-200 shadow p-4 white ---------- */
+.adm-box { background: #fff; border: 1px solid var(--adm-g200); border-radius: 8px; box-shadow: var(--adm-shadow); padding: 16px; min-width: 0; }
+.adm-box-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -16px -16px 16px; padding: 12px 20px; border-bottom: 1px solid var(--adm-g200); font-size: 18px; font-weight: 500; }
+.adm-box-head p, .adm-box-head small { font-size: 13px; font-weight: 400; color: var(--adm-neutral); }
+.adm-box > .adm-table:last-child { margin-bottom: 0; }
+
+/* ---------- table: wrapper border rounded-t-md; th 12px #6E6E6E (admin #8E8E8E fails 4.5:1) px-5 py-3; td 14px #2c2c2c ---------- */
+.adm-table { overflow: auto; border: 1px solid var(--adm-g200); border-radius: 6px 6px 0 0; background: #fff; }
+.adm-table table { width: 100%; border-collapse: collapse; }
+.adm-table thead th { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: 1px solid var(--adm-g200); text-align: left; padding: 12px 20px; font-size: 12px; line-height: 18px; font-weight: 400; color: var(--adm-neutral); white-space: nowrap; }
+.adm-table tbody td { padding: 12px 20px; font-size: 14px; line-height: 21px; color: var(--adm-text); border-bottom: 1px solid var(--adm-g200); vertical-align: middle; }
+.adm-table tbody tr:last-child td { border-bottom: 0; }
+.adm-table tbody tr:hover { background: var(--adm-g300); }
+.adm-table .num, .adm-table td.num { font-variant-numeric: tabular-nums; }
+.adm-table.dense thead th { padding: 8px 12px; }
+.adm-table.dense tbody td { padding: 8px 12px; }
+.adm-table .sub { display: block; font-size: 12px; line-height: 18px; color: var(--adm-neutral); }
+.adm-row-actions { display: flex; align-items: center; gap: 8px; justify-content: flex-end; white-space: nowrap; }
+
+/* ---------- status badge (Status.tsx), text darkened to pass 4.5:1 ---------- */
+.adm-badge { display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; padding: 2px 12px; font-size: 12px; line-height: 18px; white-space: nowrap; background: var(--adm-g200); color: var(--adm-text); }
+.adm-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; margin-right: 8px; background: currentColor; flex: none; }
+.adm-badge.green { background: #D1FAE5; color: #047857; } .adm-badge.green::before { background: #10B981; }
+.adm-badge.orange { background: #FEF3C7; color: #B45309; } .adm-badge.orange::before { background: #F59E0B; }
+.adm-badge.red { background: #FFE4E6; color: #BE123C; } .adm-badge.red::before { background: #F43F5E; }
+.adm-badge.blue { background: var(--adm-blue-100); color: var(--adm-ink-blue); } .adm-badge.blue::before { background: var(--adm-primary); }
+.adm-badge.gray { background: var(--adm-g200); color: var(--adm-text); } .adm-badge.gray::before { background: var(--adm-text); }
+
+/* ---------- tabs (FilterStatusTabs) ---------- */
+.adm-tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--adm-g200); }
+.adm-tabs a, .adm-tabs button { flex: none; white-space: nowrap; border: 0; border-bottom: 2px solid transparent; background: none; padding: 8px 12px; font-size: 14px; line-height: 21px; color: var(--adm-neutral); text-decoration: none; cursor: pointer; transition: color .2s; }
+.adm-tabs a:hover, .adm-tabs button:hover { color: #000; }
+.adm-tabs .on { border-bottom-color: var(--adm-primary); color: var(--adm-ink-blue); font-weight: 500; }
+.adm-tabs small { margin-left: 6px; font-size: 12px; font-variant-numeric: tabular-nums; }
+
+/* ---------- filter bar ---------- */
+.adm-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 12px 0; font-size: 14px; }
+.adm-filter label { display: inline-flex; align-items: center; gap: 6px; color: var(--adm-neutral); font-size: 14px; }
+.adm-filter .grow { flex: 1; }
+.adm-seg { display: inline-flex; border-radius: 8px; background: var(--adm-g100); padding: 4px; font-size: 14px; }
+.adm-seg button, .adm-seg a { border: 0; background: none; padding: 4px 12px; border-radius: 6px; color: var(--adm-neutral); cursor: pointer; white-space: nowrap; text-decoration: none; font-size: 14px; line-height: 21px; }
+.adm-seg button:hover, .adm-seg a:hover { color: #000; }
+.adm-seg .on, .adm-seg [aria-pressed="true"] { background: #fff; color: #000; font-weight: 500; box-shadow: 0 1px 2px 0 rgb(0 0 0 / .05); }
+
+/* ---------- stat card ---------- */
+.adm-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 20px; }
+.adm-stat { background: #fff; border: 1px solid var(--adm-g200); border-radius: 8px; box-shadow: var(--adm-shadow); padding: 16px; min-width: 0; }
+.adm-stat b { display: block; font-size: 22px; line-height: 33px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--adm-text); }
+.adm-stat span { display: block; font-size: 14px; color: var(--adm-neutral); }
+.adm-stat .sub { font-size: 12px; margin-top: 2px; }
+.adm-stat.on b { color: var(--adm-ink-blue); }
+.adm-stat.flat { border: 0; box-shadow: none; padding: 12px 0; border-radius: 0; border-top: 1px solid var(--adm-g200); }
+.adm-stat.flat:first-child { border-top: 0; padding-top: 0; }
+
+/* ---------- modal: confirm dialog (DeleteModal, mini centre) ---------- */
+.adm-modal { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.adm-modal-backdrop { position: absolute; inset: 0; background: rgb(44 44 44 / .2); }
+.adm-modal-box { position: relative; width: 100%; max-width: 380px; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 20px 25px -5px rgb(0 0 0 / .1), 0 8px 10px -6px rgb(0 0 0 / .1); }
+.adm-modal-box h2 { font-size: 16px; font-weight: 400; text-align: center; padding: 24px 40px 0; }
+.adm-modal-box p { font-size: 14px; color: var(--adm-neutral); text-align: center; padding: 16px 16px 0; }
+.adm-modal-x { position: absolute; right: 8px; top: 8px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--adm-neutral); }
+.adm-modal-x:hover { background: var(--adm-g200); }
+.adm-modal-foot { display: flex; align-items: center; justify-content: center; gap: 16px; height: 64px; padding: 0 24px; margin-top: 8px; }
+
+/* ---------- small things ---------- */
+.adm-note { font-size: 12px; line-height: 18px; color: var(--adm-neutral); margin-top: 12px; }
+.adm-info { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 6px; background: var(--adm-g100); font-size: 12px; color: var(--adm-neutral); }
+.adm-info b { font-weight: 600; }
+.adm-info svg { width: 20px; height: 20px; flex: none; }
+details.adm-menu { position: relative; display: inline-block; }
+details.adm-menu > summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 8px; border: 1px solid var(--adm-g200); background: #fff; font: 700 13px/18px var(--adm-font); cursor: pointer; }
+details.adm-menu > summary::-webkit-details-marker { display: none; }
+details.adm-menu > summary:hover { background: var(--adm-g50); }
+details.adm-menu > :not(summary) { position: absolute; right: 0; top: calc(100% + 8px); z-index: 50; min-width: 200px; padding: 4px 0; background: #fff; border: 1px solid var(--adm-g200); border-radius: 8px; box-shadow: var(--adm-shadow); }
+details.adm-menu > :not(summary) > a, details.adm-menu > :not(summary) > button { display: flex; width: 100%; align-items: center; gap: 6px; padding: 8px 12px; border: 0; background: none; text-align: left; font-size: 14px; line-height: 18px; color: var(--adm-text); text-decoration: none; cursor: pointer; }
+details.adm-menu > :not(summary) > a:hover, details.adm-menu > :not(summary) > button:hover { background: var(--adm-g100); }
+/* site.css (Tailwind) has no .outline utility today; keep the focus ring if one is ever added */
+.adm-btn.outline:focus-visible { outline: 2px solid var(--adm-primary); outline-offset: 2px; }

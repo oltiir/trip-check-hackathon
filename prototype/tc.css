@@ -1,0 +1,324 @@
+/* tc.css: utilities the trip-card export lacks (as Tailwind 3.4 with the site config compiles them) and the Trip Check additions (tc-*). Loaded after the site CSS. */
+/* added utilities */
+.container{width:100%}@media (min-width:540px){.container{max-width:540px}}@media (min-width:720px){.container{max-width:720px}}@media (min-width:960px){.container{max-width:960px}}@media (min-width:1040px){.container{max-width:1040px}}
+.pointer-events-auto{pointer-events:auto}
+.fixed{position:fixed}
+.inset-0{inset:0}
+.z-40{z-index:40}.z-50{z-index:50}
+.col-span-2{grid-column:span 2/span 2}
+.m-4{margin:1rem}.mx-1\.5{margin-left:.375rem;margin-right:.375rem}.mx-auto{margin-left:auto;margin-right:auto}.my-4{margin-top:1rem;margin-bottom:1rem}
+.mb-1{margin-bottom:.25rem}.mt-1{margin-top:.25rem}.gap-x-2{-moz-column-gap:.5rem;column-gap:.5rem}.mb-3{margin-bottom:.75rem}.mb-5{margin-bottom:1.25rem}.mb-8{margin-bottom:2rem}.mr-3{margin-right:.75rem}.mt-3{margin-top:.75rem}.ml-\[69px\]{margin-left:69px}.ml-\[78px\]{margin-left:78px}
+.grid{display:grid}
+.h-12{height:3rem}.h-16{height:4rem}.\!h-auto{height:auto!important}.max-h-\[22rem\]{max-height:22rem}.min-h-\[56px\]{min-height:56px}
+.w-10{width:2.5rem}.w-11{width:2.75rem}.w-40{width:10rem}.w-9{width:2.25rem}.min-w-0{min-width:0}.max-w-\[99\%\]{max-width:99%}
+.flex-shrink-0{flex-shrink:0}
+.-translate-y-3{--tw-translate-y:-0.75rem}.translate-y-0{--tw-translate-y:0px}
+.cursor-default{cursor:default}
+.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gap-1\.5{gap:.375rem}.gap-10{gap:2.5rem}.gap-5{gap:1.25rem}
+.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rounded-\[12px\]{border-radius:12px}
+.border-t{border-top-width:1px}
+.border-\[\#eaeaea\]{--tw-border-opacity:1;border-color:rgb(234 234 234/var(--tw-border-opacity,1))}
+.bg-\[\#f5f5f5\]{--tw-bg-opacity:1;background-color:rgb(245 245 245/var(--tw-bg-opacity,1))}
+.bg-black{--tw-bg-opacity:1;background-color:rgb(44 44 44/var(--tw-bg-opacity,1))}
+.\!bg-red{--tw-bg-opacity:1!important;background-color:rgb(227 72 80/var(--tw-bg-opacity,1))!important}
+.bg-opacity-20{--tw-bg-opacity:0.2}
+.bg-custom-gradient{background-image:linear-gradient(188.5deg,#f15b2d -93.24%,#ee277b 171.37%)}
+.p-2{padding:.5rem}.p-3{padding:.75rem}.px-1{padding-left:.25rem;padding-right:.25rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-\[10px\]{padding-top:10px;padding-bottom:10px}
+.pb-1{padding-bottom:.25rem}.pl-0{padding-left:0}.pl-9{padding-left:2.25rem}.pr-2{padding-right:.5rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}
+.text-2xl{font-size:1.5rem;line-height:2rem}.text-xl{font-size:1.25rem;line-height:1.75rem}
+.font-light{font-weight:300}
+.uppercase{text-transform:uppercase}
+.text-\[\#4ca781\]{--tw-text-opacity:1;color:rgb(76 167 129/var(--tw-text-opacity,1))}
+.text-\[\#e95742\]{--tw-text-opacity:1;color:rgb(233 87 66/var(--tw-text-opacity,1))}
+.text-neutral-300{--tw-text-opacity:1;color:rgb(142 142 142/var(--tw-text-opacity,1))}
+.opacity-100{opacity:1}
+.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}
+.duration-200{transition-duration:.2s}
+.last\:border-0:last-child{border-width:0}
+.hover\:border-gray-500:hover{--tw-border-opacity:1;border-color:rgb(179 179 179/var(--tw-border-opacity,1))}
+.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}
+.hover\:underline:hover{text-decoration-line:underline}
+.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}
+@media (min-width:720px){.md\:sticky{position:sticky}.md\:z-20{z-index:20}.md\:mx-0{margin-left:0;margin-right:0}.md\:block{display:block}.md\:hidden{display:none}.md\:w-80{width:20rem}.md\:max-w-\[200px\]{max-width:200px}.md\:bg-gray-100{--tw-bg-opacity:1;background-color:rgb(245 245 245/var(--tw-bg-opacity,1))}.md\:flex{display:flex}}
+@media (min-width:960px){.lg\:w-\[350px\]{width:350px}.lg\:flex-none{flex:none}.lg\:px-0{padding-left:0;padding-right:0}}
+@media (min-width:1040px){.xl\:flex{display:flex}}
+
+/* Trip Check additions */
+/* the page */
+body.tc-site-page{background:#fff}
+.tc-bare .tc-viewas,.tc-bare .proto-name,.tc-bare .proto-note,.tc-bare .proto-clock button{display:none}
+.tc-bare .proto-bar{flex-wrap:nowrap;padding:6px 12px}
+@media (min-width:720px){.tc-search{top:40px}}
+.tc-right{position:sticky;top:160px}
+.tc-promo{z-index:10}
+/* state badge, the shape of the site's "Selected trip" badge (5.13.1) */
+.tc-badge{display:inline-block;white-space:nowrap;border-radius:.375rem;padding:2.5px 8px;font-size:.75rem;line-height:21px;font-weight:600;background:#F5F5F5;color:#4B4B4B}
+.tc-badge.ok{background:#E9F4EF;color:#166746}
+.tc-badge.bad{background:#FDEEEC;color:#E34850}
+.tc-badge.warn{background:#FFFDE9;color:#996700;box-shadow:inset 0 0 0 1px #FFCD66}
+/* a trip already gone: the site's departed-trip card surface (5.17.2) */
+.tc-past{background:#F5F5F5;border-color:#EAEAEA}
+.tc-past .text-primary{color:#4B4B4B}
+/* the question under a card, the site's "Was this trip correct?" row (5.17.1) */
+.tc-prompt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem .75rem;margin-top:1rem;padding-top:1rem;border-top:1px dashed #E2E2E2}
+.tc-ok{color:#166746}.tc-late{color:#B63A40}
+.tc-you{display:inline-block;margin-left:.5rem;border-radius:.375rem;background:#FEF4F1;color:#F15B2D;padding:0 6px;font-size:.75rem;line-height:18px;font-weight:600}
+.tc-stack{display:flex;flex-direction:column;gap:.5rem}
+.tc-note{border-radius:.5rem;padding:.625rem .75rem;font-size:.875rem;line-height:1.25rem;background:#F5F5F5;color:#2c2c2c}
+.tc-note.ok{background:#E9F4EF;color:#166746}.tc-note.warn{background:#FFFDE9;color:#996700;box-shadow:inset 0 0 0 1px #FFCD66}.tc-note.bad{background:#FDEEEC;color:#B63A40}
+.tc-en{display:block;font-size:.75rem;line-height:1rem;font-weight:400;opacity:.85}
+/* the stop list (5.9) with the bus between two stops */
+.tc-stops>li{list-style:none}
+.tc-busnow{display:flex;align-items:center;gap:.5rem;margin:2px 0 4px -2px;font-size:.75rem;line-height:18px;font-weight:600;color:#F15B2D}
+.tc-busdot{display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#F15B2D}
+/* the details modal: desktop centre panel (5.11.4), full-screen touch panel under 720px (5.11.5) */
+.tc-modal-wrap{z-index:60}
+.tc-drawer{right:0;top:0;bottom:0;width:20rem;border-radius:.75rem 0 0 .75rem}
+.tc-mbody{min-height:0;flex:1 1 auto;overflow-y:auto;overflow-x:hidden}
+.tc-dfoot{flex:none;border-top:1px solid #EAEAEA;padding:1rem}
+.tc-dfoot .tc-prompt{margin-top:0;padding-top:0;border-top:0}
+@media (max-width:719px){.tc-drawer{left:0;width:100%;border-radius:0}}
+.tc-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.tc-lmap.tc-flush,.tc-mbody .tc-lmap{border-radius:0;border-width:0 0 1px}
+.tc-mbody .tc-svgmap{border-radius:0;border-width:0}
+.tc-stop{position:relative;display:flex;align-items:center;min-height:24px;margin-bottom:20px;color:#2c2c2c}
+.tc-stop.grey{color:#B3B3B3}
+.tc-stop.last{margin-bottom:0}
+.tc-stop:not(.last)::after{content:"";position:absolute;left:8px;top:24px;height:18px;border-left:2px dashed #CACACA}
+.tc-sico{display:flex;width:18px;flex:none;margin-right:10px;justify-content:center}
+/* the "I am waiting at" field */
+.tc-field:disabled{cursor:default;color:#2c2c2c}
+.tc-field:disabled:hover{border-color:#E2E2E2}
+@media (max-width:719px){.tc-field{background:#F5F5F5;border-color:#F5F5F5}}
+/* chips and tiles (road report) */
+.tc-chip{display:inline-flex;align-items:center;gap:4px;border-radius:9999px;border:1px solid #E2E2E2;background:#fff;padding:6px 12px;font-size:.875rem;line-height:1.25rem;color:#2c2c2c;cursor:pointer}
+.tc-chip small{color:#8E8E8E;font-size:.75rem}
+.tc-chip:hover{background:#F5F5F5}
+.tc-chip[aria-pressed="true"]{border-color:#F15B2D;background:#FEF4F1;color:#F15B2D}
+.tc-kind{display:flex;align-items:center;gap:.5rem;min-height:64px;border-radius:.75rem;border:1px solid #E2E2E2;background:#fff;padding:.5rem .75rem;text-align:left;font-size:.875rem;line-height:1.25rem;font-weight:600;color:#2c2c2c;cursor:pointer}
+.tc-kind:hover{background:#F5F5F5}
+.tc-kind[aria-pressed="true"]{border-color:#F15B2D}
+.tc-devrow{display:grid;grid-template-columns:1fr auto;gap:2px .75rem;width:100%;border-radius:.75rem;border:1px solid #E2E2E2;background:#fff;padding:.75rem 1rem;text-align:left;cursor:pointer}
+.tc-devrow:hover{background:#FAFAFA}
+details.tc-demo{border-top:1px solid #EAEAEA;padding-top:.75rem}
+details.tc-demo>summary{cursor:pointer;font-size:.875rem;font-weight:600;color:#4B4B4B}
+/* the bus device: a 390px column, a thin phone frame */
+.tc-devpage{display:flex;flex-direction:column;align-items:center;gap:1.5rem;padding:1.5rem 1rem 3rem}
+.tc-phone{width:390px;max-width:100%;border:1px solid #E2E2E2;border-radius:24px;overflow:hidden;background:#fff}
+.tc-screen{display:flex;flex-direction:column;gap:1rem;padding:1rem;max-height:calc(100vh - 160px);overflow-y:auto}
+.tc-devside{width:100%;max-width:686px}
+.tc-bclock{display:none;font-size:.75rem;color:#8E8E8E}
+.tc-bare .tc-bclock{display:block}
+.tc-bare .tc-devpage{padding:0}
+.tc-bare .tc-phone{width:100%;border:0;border-radius:0}
+.tc-bare .tc-screen{max-height:none}
+.tc-dpanel{margin:0 -1rem;padding:1rem;background:#F5F5F5;color:#2c2c2c;font-size:1.5rem;line-height:2rem;font-weight:600}
+.tc-dpanel.ok{background:#E9F4EF;color:#166746}.tc-dpanel.warn{background:#FFFDE9;color:#996700}.tc-dpanel.bad{background:#FDEEEC;color:#E34850}
+.tc-dpanel .tc-en{font-size:.875rem;line-height:1.25rem;margin-top:2px}
+.tc-dsub{font-size:1rem;line-height:1.5rem;margin-top:.5rem}
+/* the stop rail: full (board row), compact (board table), mini (bus device) */
+.tc-rail{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:.75rem;align-items:center}
+.tc-rail .big{font-size:1.125rem;line-height:1.75rem;color:#2c2c2c}
+.tc-rail .track{position:relative;height:30px}
+.tc-rail .track::before{content:"";position:absolute;left:0;right:0;top:14px;height:2px;background:#CACACA;border-radius:2px}
+.tc-rail .fill{position:absolute;left:0;top:14px;height:2px;background:#2D9D78;border-radius:2px}
+.tc-rail .slow{position:absolute;top:13px;height:4px;border-radius:2px;background:#FFAB00}.tc-rail .slow.bad{background:#E34850}
+.tc-rail .slowl{position:absolute;top:-6px;transform:translateX(-50%);font-size:11px;line-height:12px;font-weight:600;color:#996700}.tc-rail .slowl.bad{color:#B63A40}
+.tc-rail .st{position:absolute;top:10px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fff;border:2px solid #CACACA}
+.tc-rail .st.ok{background:#2D9D78;border-color:#2D9D78}.tc-rail .st.bad{border-color:#E34850}.tc-rail .st.wt{border-color:#FFAB00}
+.tc-rail .bus{position:absolute;top:5px;width:20px;height:20px;margin-left:-10px;border-radius:6px;background:var(--adm-primary,#F15B2D);display:grid;place-items:center;transition:left 1s linear}
+.tc-rail .labs{position:relative;height:36px}
+.tc-rail .lab{position:absolute;top:0;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.tc-rail .lab,.tc-rail .end{font-size:.75rem;line-height:1.1rem;color:#6E6E6E;align-self:start}
+.tc-rail .lab b,.tc-rail .end b{display:block;font-weight:600;color:#2c2c2c}
+.tc-rail>.end{width:0;white-space:nowrap;display:flex;flex-direction:column}
+.tc-rail>.end.r{justify-self:end;align-items:flex-end;text-align:right}
+.tc-rail .okt{color:#166746;font-weight:600}.tc-rail .lt{color:#B63A40;font-weight:600}
+.tc-rail.mini{grid-template-columns:minmax(0,1fr)}.tc-rail.mini .lab{font-size:11px}
+.tc-rail.mini .lab.first{transform:none;text-align:left}.tc-rail.mini .lab.last{transform:translateX(-100%);text-align:right}
+.tc-rail.compact{display:block;width:136px}
+.tc-rail.compact .track{height:28px;margin-top:2px}
+.tc-rail.compact .st{width:8px;height:8px;margin-left:-4px;top:11px}
+.tc-rail.compact .bus{width:16px;height:16px;margin-left:-8px;top:7px;border-radius:4px}
+.tc-rail.compact .slowl{top:-5px;font-size:10px}
+/* staff views, inside the admin shell */
+.tc-gap{margin-bottom:20px}.tc-gap-s{margin-bottom:12px}.tc-gap-t{margin-top:12px}
+.tc-staff{padding:20px 24px!important}
+.tc-staff .adm-head{margin-bottom:14px}
+body.adm .tc-stats{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+body.adm .tc-stats .adm-stat{padding:8px 14px;display:flex;align-items:baseline;gap:8px}body.adm .tc-stats .adm-stat span{line-height:18px}.tc-stats .adm-stat b{font-size:20px;line-height:28px}
+body.adm .tc-okbox .adm-box-head,body.adm .tc-depbox .adm-box-head{padding:6px 16px;margin-bottom:6px;font-size:16px}
+.tc-okbox .tc-ask{padding:4px 0}
+body.adm .tc-depbox{padding:0 0 4px}
+body.adm .tc-depbox .adm-box-head{margin:0 0 4px}
+body.adm .tc-okbox{padding-bottom:8px}
+.tc-depbox .adm-info{margin:0 12px 8px}
+body.adm .tc-depbox .adm-table{border:0;border-radius:0}
+.tc-dep thead th,.tc-dep tbody td{padding:4px 6px!important;font-size:13px;line-height:18px}
+.tc-dep thead th:first-child,.tc-dep tbody td:first-child{padding-left:12px!important}
+.tc-dep .sub{display:block;font-size:11px;line-height:13px}
+.tc-dep details.adm-menu>summary{padding:3px 10px}
+.tc-ask{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #EAEAEA}
+.tc-ask:first-of-type{border-top:0;padding-top:0}
+.tc-ask h3{font-size:14px;font-weight:600;line-height:21px}
+.tc-ask>div{min-width:0}
+.tc-ask p{font-size:13px;line-height:19px;color:#6E6E6E}
+.tc-dep{overflow:visible}
+.tc-dep tbody td{white-space:nowrap}
+.tc-row{cursor:pointer}
+.tc-row.dim td{color:#8E8E8E}
+.tc-row.open td{border-bottom-color:transparent;background:#FAFAFA}
+.tc-chev{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:4px;vertical-align:-4px;border:0;background:none;border-radius:4px;cursor:pointer;color:#6E6E6E;transition:transform .15s}
+.tc-chev.on{transform:rotate(90deg)}
+.tc-op{display:block;font-weight:600;max-width:112px;overflow:hidden;text-overflow:ellipsis}
+.tc-where{white-space:normal!important;min-width:130px;max-width:170px;font-size:13px;line-height:17px}
+.tc-where .sub{overflow:hidden;text-overflow:ellipsis}
+.tc-flags{display:flex;flex-wrap:wrap;gap:2px;width:140px;white-space:normal}
+.tc-flags .adm-badge{padding:0 6px;font-size:11px;line-height:15px;max-width:140px;overflow:hidden;text-overflow:ellipsis}
+.tc-flags .adm-badge::before{display:none}
+.tc-xrow td{background:#FAFAFA;padding:4px 24px 16px 48px!important}
+.tc-xrow .tc-rail{max-width:760px;margin-top:8px}
+.tc-xfact{font-size:13px;color:#2c2c2c;margin-top:4px}
+.tc-xfact .sub{display:block;font-size:12px;color:#6E6E6E}
+.tc-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin-bottom:20px}
+@media (max-width:1199px){.tc-two{grid-template-columns:minmax(0,1fr)}}
+.tc-loglist{list-style:none;margin:0;padding:0}
+.tc-log{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid #EAEAEA;font-size:14px;line-height:21px}
+.tc-log:first-child{border-top:0;padding-top:0}
+.tc-log time{color:#6E6E6E}
+details.tc-msg>summary,details.tc-feed>summary{cursor:pointer;font-size:13px;color:var(--adm-ink-blue);width:max-content;margin-top:2px}
+details.tc-feed{margin-top:16px;border-top:1px solid #EAEAEA;padding-top:12px}
+details.tc-feed>summary{color:#6E6E6E}
+.tc-sqmsg{background:#F5F5F5;border-radius:6px;padding:8px 12px;margin:4px 0;font-size:13px}
+.tc-roadwrap{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:20px;align-items:start;margin-bottom:20px}
+@media (max-width:1199px){.tc-roadwrap{grid-template-columns:minmax(0,1fr)}}
+.tc-map{width:100%;height:auto;display:block}
+.adm-box .tc-map{max-height:560px}
+.tc-legend{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.tc-legend .adm-badge::before{display:none}
+body.adm .tc-site{font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;color:#2c2c2c}
+/* the live map (Leaflet): markers built from the site's palette */
+.tc-lmap{width:100%;border-radius:.75rem;border:1px solid #E2E2E2;overflow:hidden;z-index:0}
+.tc-svgmap{border-radius:.75rem;border:1px solid #E2E2E2;padding:.5rem}
+.tc-mbus{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#F15B2D;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.tc-mbus.staff{background:var(--adm-primary,#F15B2D)}
+.tc-mtag{position:absolute;left:32px;top:4px;white-space:nowrap;border-radius:.375rem;background:#fff;padding:0 6px;font:600 12px/20px -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;color:#2c2c2c;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tc-mpin{display:block;width:20px;height:20px;margin-top:0;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#F15B2D;border:3px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.tc-mpin+.tc-mtag{left:24px;top:0}
+.tc-mbus+.tc-mtag{left:50%;top:-24px;transform:translateX(-50%)}
+.tc-mrep{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font:700 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;border:2px solid #fff}
+.tc-mrep+.tc-mtag{left:26px;top:1px}
+.tc-mdiamond{display:block;width:10px;height:10px;transform:rotate(45deg);background:#fff;border:2px solid #2c2c2c}
+.leaflet-tooltip.tc-mlabel{background:transparent;border:0;box-shadow:none;padding:0;font:600 12px/16px -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;color:#2c2c2c;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff}
+.leaflet-tooltip.tc-mlabel::before{display:none}
+.leaflet-container{font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif}
+.tc-daytabs{display:flex;flex-direction:column;gap:12px}
+@media (min-width:540px){.tc-daytabs{flex-direction:row;align-items:center}}
+.tc-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.tc-foot>:first-child{flex:1 1 220px}
+.tc-foot>:last-child{margin-left:auto}
+body.adm .tc-site .tc-h{margin:16px 0 8px}
+.tc-lbl{display:flex!important;column-gap:6px}
+/* the three product pages and the remote control */
+.tc-pagefoot{margin:24px 0 24px;text-align:center;font-size:12px;color:#8E8E8E}
+.tc-drv{max-width:480px;margin:0 auto;padding:16px}
+.tc-drvbig{border-radius:16px;padding:20px;background:#F4FBF7;border:1px solid #CDEBDB;font-size:22px;font-weight:700}
+.tc-drvbig.warn{background:#FFF7ED;border-color:#FED7AA}.tc-drvbig.bad{background:#FEF2F2;border-color:#FECACA}
+.tc-drvbig small{display:block;font-size:14px;font-weight:400;color:#525252;margin-top:6px}
+.tc-onroad{width:350px}.tc-onroad .tc-busrow{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;padding:10px 0;border-top:1px solid #EAEAEA;font-size:14px}
+.tc-onroad .tc-busrow:hover{background:#F7F7F7}
+@media (max-width:1023px){.tc-onroad{display:none}}
+.tc-remote{max-width:760px;margin:0 auto;padding:16px;font-size:14px}
+.tc-remote table{width:100%;border-collapse:collapse}.tc-remote td{border-top:1px solid #EAEAEA;padding:8px 4px;vertical-align:top}
+.tc-remote button{border:1px solid #D4D4D4;border-radius:8px;padding:4px 10px;margin:2px;background:#fff;font-size:13px}
+.tc-remote button[aria-pressed=true]{background:#2C2C2C;color:#fff}
+.tc-confirm-wrap{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.4)}
+.tc-confirm{width:min(440px,100%);background:#fff;border-radius:16px;padding:24px}
+@media (max-width:639px){.tc-confirm-wrap{align-items:flex-end}.tc-confirm{border-radius:16px 16px 0 0}}
+.tc-skel{height:16px;border-radius:8px;background:#EAEAEA;margin-top:10px}.tc-blue{background:#EFF6FF;color:#1E40AF;border-radius:8px;padding:8px 12px}
+.tc-flag{display:inline-block;width:20px;height:14px;border-radius:2px;background:linear-gradient(#012169,#012169)}
+.tc-qr,.tc-bag{display:inline-block;width:16px;height:16px;border:1.5px solid #2C2C2C;border-radius:3px}
+.tc-login{display:inline-block;width:112px;height:36px;border-radius:18px;background:#EAEAEA}
+.tc-strip{display:flex;align-items:center;gap:12px;min-height:56px;margin-bottom:16px;padding:8px 12px 8px 16px;border:1px solid #F15B2D;border-radius:.75rem;background:#FEF4F1;color:#2c2c2c;font-size:14px}
+.tc-strip.quiet{min-height:0;border-color:#EAEAEA;background:#fff;color:#525252}
+@media (max-width:719px){.tc-strip{position:fixed;z-index:40;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));margin:0;flex-wrap:wrap;box-shadow:0 4px 16px rgba(0,0,0,.12)}.tc-strip p{flex-basis:calc(100% - 32px)}}
+.tc-prev{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;margin-bottom:16px;border:1px solid #D4D4D4;border-radius:.75rem;background:#F5F5F5;padding:8px;font-size:14px;font-weight:600;color:#4B4B4B}
+.tc-departed{margin:-16px -16px 12px;padding:4px 16px;border-radius:.75rem .75rem 0 0;background:#F5F5F5;font-size:12px;color:#6B6B6B}
+.tc-radio{display:inline-block;width:18px;height:18px;border-radius:50%;border:1.5px solid #8E8E8E}.tc-radio.on{border:5px solid #F15B2D}
+.md\:basis-0{}@media (min-width:720px){.md\:basis-0{flex-basis:0}.md\:w-\[312px\]{width:312px}.md\:top-0{top:0}}
+@media (min-width:720px){.tc-grow{flex:1 1 0;min-width:0}}
+.tc-ask{display:flex;align-items:center;gap:16px}.tc-ask>.tc-askt{flex:1;min-width:0}.tc-ask>.adm-row-actions,.tc-ask>.adm-badge{flex:none}
+@media (min-width:720px){.tc-foot{flex-wrap:nowrap}.tc-foot>.relative{flex:1 1 auto;min-width:0}.tc-foot>*{flex-shrink:0}.tc-foot>.relative{flex-shrink:1}}
+.tc-foot button{white-space:nowrap;flex-shrink:0}
+#tc-list,div:has(> #tc-list),div:has(> div > #tc-list){min-width:0}
+/* Trip Check's own colour: Travel's information blue (their Guaranteed Seat stroke); orange stays for buying */
+:root{--tc-blue:#206ED5;--tc-blue-fill:#F1F6FE;--tc-blue-hover:#E9F1FB}
+.tc-bt{color:var(--tc-blue)}
+.tc-bluepill{border-color:var(--tc-blue);color:var(--tc-blue);background:#fff}.tc-bluepill:hover{background:var(--tc-blue-hover)}
+.tc-bluebtn{background:var(--tc-blue);color:#fff}.tc-bluebtn:hover{opacity:.9}
+div.tc-row{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:12px;padding-top:12px;border-top:1px solid #EAEAEA}
+@media (max-width:639px){div.tc-row{flex-direction:column;align-items:stretch}div.tc-row>div:last-child:empty{display:none}}
+.tc-prompt,.tc-strip{background:var(--tc-blue-fill);border:1px solid rgba(32,110,213,.4);border-radius:.75rem;padding:12px}
+.tc-prompt{margin-top:12px}
+.tc-strip.quiet{background:#fff;border-color:#EAEAEA}
+.tc-chip-on{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--tc-blue);font-weight:600}
+/* the bus marker on every map: orange pill with the time, tip on the position */
+.tc-mkw{display:flex;width:80px;height:36px;align-items:flex-end;justify-content:center}
+.tc-mk{position:relative;margin-bottom:6px;border:2px solid #fff;border-radius:8px;background:#f15b2d;color:#fff;padding:3px 8px;font:700 12px/14px -apple-system,BlinkMacSystemFont,"Segoe UI","Roboto",sans-serif;font-variant-numeric:tabular-nums;box-shadow:0 1px 4px rgba(0,0,0,.3);white-space:nowrap}
+.tc-mk::after{content:"";position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);border:6px solid transparent;border-top-color:#f15b2d;border-bottom:0}
+.tc-mk.hollow{background:#fff;color:#f15b2d;border-color:#f15b2d}
+.tc-mk.near{font-size:14px;line-height:16px;padding:4px 10px;box-shadow:0 0 0 3px var(--tc-blue),0 1px 4px rgba(0,0,0,.3)}
+.tc-mk i{position:absolute;top:-5px;right:-5px;width:10px;height:10px;border-radius:50%;border:2px solid #fff}.tc-mk i.ok{background:#2D9D78}.tc-mk i.late{background:#E34850}
+.leaflet-tooltip.tc-mtip{font:600 12px/16px -apple-system,BlinkMacSystemFont,"Segoe UI","Roboto",sans-serif;border-radius:6px;padding:3px 8px}
+.tc-zlow .leaflet-tooltip.tc-mtip.perm{display:none}
+/* "Map of all buses": the whole window */
+.tc-full{position:fixed;inset:0;width:100vw;height:100dvh;z-index:70;background:#fff}
+.tc-full .tc-lmap.tc-lfull,.tc-full .tc-svgmap{width:100%;height:100%}.tc-full .tc-svgmap svg{width:100%;height:100%}
+.tc-mbtn{position:absolute;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:1001;color:#2c2c2c}
+.tc-mclose{top:16px;right:16px}
+.tc-mctl{position:absolute;right:16px;bottom:200px;display:flex;flex-direction:column;gap:10px;z-index:1001}.tc-mctl .tc-mbtn{position:static}
+.tc-mcard{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:min(520px,calc(100% - 24px));background:#fff;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.2);padding:14px 16px;z-index:1001}
+.tc-mchips{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:2px}.tc-mchips .tc-chip{flex:none}
+.tc-bx{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#6E6E6E}.tc-bx:hover{color:var(--tc-blue)}
+.tc-legbus{display:inline-flex;align-items:center;gap:6px}.tc-legbus .tc-mk{margin:0;padding:0 6px;font-size:11px}.tc-legbus .tc-mk::after{display:none}
+/* map card and markers, 14-12 */
+.tc-mbe{font-size:13px;margin-right:4px;font-weight:400}
+.tc-mcard{padding:16px 18px;border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.22)}
+.tc-mhead{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:#4a4a4a;padding-bottom:10px;border-bottom:1px solid #eee;margin-bottom:10px}
+.tc-mlink{display:inline-flex;align-items:center;gap:5px;color:var(--tc-blue);font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}
+.tc-mbusl{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:16px}
+.tc-mbadge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.tc-mbadge.red{background:#fde8e8;color:#c62828}.tc-mbadge.green{background:#e6f4ec;color:#1f8a4c}.tc-mbadge.blue{background:var(--tc-blue-fill);color:var(--tc-blue)}
+.tc-mbig{font-size:15px;color:#2c2c2c;margin:6px 0 2px}.tc-mbig b{font-size:28px;font-weight:800;color:#f15b2d;margin-right:2px}
+.tc-macts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tc-mact{border:1.5px solid #dcdcdc;background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;color:#2c2c2c;cursor:pointer}
+.tc-mact:hover{border-color:var(--tc-blue);color:var(--tc-blue)}.tc-mact.main{background:#f15b2d;border-color:#f15b2d;color:#fff}
+.tc-brl{display:flex;flex-direction:column;align-items:flex-start;text-align:left}.tc-brl small{font-size:12px;color:#5b6472;margin-top:1px}
+.tc-mfs{position:absolute;top:10px;right:10px;z-index:1000;width:38px;height:38px}
+.tc-dep tbody td{vertical-align:middle}.tc-dep table{table-layout:auto}
+.tc-onroad .tc-busrow{align-items:center}.tc-onroad .tc-busrow>.tc-mbadge{flex:none;align-self:center;width:auto;height:auto;line-height:16px;border-radius:999px}
+.tc-ask{flex-wrap:wrap}.tc-mailb{flex-basis:100%;border:1px solid #e6e6e6;border-left:3px solid #f15b2d;border-radius:8px;padding:10px 14px;background:#fafafa;font-size:13px;line-height:19px}.tc-mailb pre{white-space:pre-wrap;font:inherit;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;margin:6px 0 10px}
+.tc-mstops{display:flex;gap:6px;overflow-x:auto;margin:10px 0 2px;padding-bottom:2px}.tc-mstops span{flex:none;font-size:12px;border:1px solid #e6e6e6;border-radius:8px;padding:4px 8px;background:#fafafa;color:#444;white-space:nowrap}.tc-mstops span b{font-weight:600;color:#2c2c2c}.tc-mstops span.done{background:#e6f4ec;border-color:#cfe9da}
+/* full map card, 14-12 v3: one bus, one big answer, a stop line, two buttons */
+.tc-mctl{top:72px;bottom:auto}
+.tc-mcard{padding:14px 18px 16px}
+.tc-mhead{font-size:12px;color:#6b6b6b;padding-bottom:8px;margin-bottom:10px}.tc-mlink{font-size:12px}
+.tc-mbusl{font-size:15px}
+.tc-mbig{font-size:16px;font-weight:600;margin:4px 0 0;line-height:1.15}.tc-mbig b{font-size:36px;letter-spacing:-.02em;margin-right:4px}
+.tc-mmeta{font-size:12px;color:#8a8a8a;margin-top:2px}
+.tc-mstops{gap:0;margin:14px 0 2px;padding:0 0 2px}
+.tc-mstops span,.tc-mstops span.done{position:relative;flex:1 0 56px;min-width:56px;border:0;border-radius:0;background:none;padding:22px 3px 0;text-align:center;font-size:11.5px;line-height:1.25;color:#6b6b6b;white-space:normal}
+.tc-mstops span::before{content:"";position:absolute;top:7px;left:0;right:0;height:3px;background:#e2e2e2}
+.tc-mstops span:first-child::before{left:50%}.tc-mstops span:last-child::before{right:50%}
+.tc-mstops span::after{content:"";position:absolute;top:2px;left:50%;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:#fff;border:3px solid #b5b5b5;box-sizing:border-box}
+.tc-mstops span.done{color:#1f8a4c}.tc-mstops span.done::before{background:#2D9D78}.tc-mstops span.done::after{background:#2D9D78;border-color:#2D9D78}
+.tc-mstops span b{display:block;font-size:12px;font-weight:600;color:#2c2c2c}
+.tc-mstops span.mine::after{top:0;width:17px;height:17px;margin-left:-8.5px;border-color:#f15b2d;box-shadow:0 0 0 4px rgba(241,91,45,.18)}
+.tc-mstops span.mine b{color:#f15b2d}
+.tc-mstops span i{display:inline-block;font-style:normal;font-size:10px;font-weight:700;line-height:15px;color:#fff;background:#f15b2d;border-radius:999px;padding:0 6px;margin-top:2px}
+.tc-macts{flex-wrap:nowrap;margin-top:14px}.tc-mact{flex:1;padding:9px 14px;font-size:14px;text-align:center}
+.tc-mother{display:flex;align-items:center;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:2px}.tc-mother>span{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a8a8a}.tc-mother .tc-chip{flex:none;padding:4px 10px;font-size:13px}
+.tc-repbtn{display:flex;width:100%;min-height:40px;align-items:center;justify-content:center;gap:8px;border:1.5px solid #f0c36d;border-radius:999px;background:#fff8e6;color:#7a4b00;padding:8px 14px;font-size:14px;line-height:20px;font-weight:600;cursor:pointer}.tc-repbtn:hover{border-color:#d99a1c;color:#5c3800}.tc-repbtn::before{content:"\26A0";font-size:15px;line-height:20px}

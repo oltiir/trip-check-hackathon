@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trip Check · Travel admin</title>
+<link rel="stylesheet" href="admin.css">
+<style>
+/* index.html only: layout of the two previews, the small 12-week strip, proof charts.
+   --ix-or: the site's orange darkened to pass 4.5:1 for text and button fills (#F15B2D is 3.3:1). */
+:root { --ix-or: #C94420; --ix-chart: #f15b2d; --ix-cmp: #B3B3B3; --ix-grid: #EAEAEA; --ix-ctext: #6E6E6E; }
+.ix-head { margin-bottom: 16px; }
+.ix-team-f { margin: 8px 0; }
+.ix-stack { display: grid; gap: 20px; align-content: start; min-width: 0; }
+.ix-grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+.ix-cols { display: grid; grid-template-columns: 392px minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 1180px) { .ix-cols, .ix-grid2 { grid-template-columns: minmax(0, 1fr); } }
+.adm-stats.ix-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 719px) { .adm-stats.ix-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.adm-stat.ix-c { padding: 8px 16px; display: flex; align-items: baseline; gap: 10px; }
+.adm-stats.ix-4 { margin-bottom: 12px; }
+.adm-table.ix-team td { white-space: nowrap; padding: 4px 10px; }
+.adm-table.ix-team th { padding: 8px 10px; }
+.adm-table.ix-team .sub { line-height: 16px; }
+.adm-table.ix-team .adm-badge { padding: 0 10px; }
+.adm-table.ix-team td:last-child { width: 1%; }
+.ix-sold { color: #047857; font-weight: 500; }
+.adm-table.ix-team td.ix-res { white-space: normal; font-size: 13px; color: var(--adm-neutral); background: var(--adm-g50); }
+.adm-table td.ix-w { white-space: normal; min-width: 110px; }
+.adm-table td.ix-w:nth-child(2) { min-width: 240px; }
+.adm-table.ix-team td.ix-next { white-space: normal; min-width: 210px; }
+.ix-next b { display: block; font-weight: 600; font-size: 13px; line-height: 18px; }
+.ix-lead { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 8px; border: 1px solid var(--adm-g200); border-radius: 8px; background: #fff; }
+.ix-lead div { padding: 10px 14px; font-size: 13px; line-height: 18px; }
+.ix-lead div + div { border-left: 1px solid var(--adm-g200); }
+.ix-lead b { display: block; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--ix-or); }
+@media (max-width: 719px) { .ix-lead { grid-template-columns: minmax(0, 1fr); } .ix-lead div + div { border-left: 0; border-top: 1px solid var(--adm-g200); } }
+.ix-wk { display: inline-flex; gap: 1px; align-items: flex-end; height: 20px; vertical-align: middle; border-bottom: 1px solid var(--adm-g200); }
+.ix-wk i { width: 4px; background: rgb(241 91 45 / .35); border-radius: 1px 1px 0 0; }
+.ix-wk i.now { background: var(--adm-primary); }
+.ix-empty { padding: 32px 16px; text-align: center; font-size: 14px; color: var(--adm-neutral); }
+.ix-toggle { display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; padding: 4px 0; font-size: 14px; color: var(--adm-text); cursor: pointer; }
+.ix-toggle .sw { position: relative; width: 48px; height: 20px; border-radius: 30px; background: #8E8E8E; transition: background .4s; flex: none; }
+.ix-toggle .sw::after { content: ""; position: absolute; left: 4px; bottom: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .4s; }
+.ix-toggle[aria-pressed="true"] .sw { background: var(--adm-ink-blue); }
+.ix-toggle[aria-pressed="true"] .sw::after { transform: translateX(26px); }
+/* preview frame: 390px of the customer site */
+.ix-frame { width: 392px; max-width: 100%; border: 1px solid var(--adm-g200); border-radius: 16px; overflow: hidden; background: #fff; }
+.ix-frame-t { padding: 8px 16px; font-size: 12px; line-height: 18px; color: var(--adm-neutral); border-bottom: 1px solid var(--adm-g200); background: var(--adm-g50); }
+.ix-screen { padding: 16px; max-height: 700px; overflow: auto; color: #2c2c2c; }
+.ix-short .ix-trip.plain:nth-of-type(n+6) { display: none; }
+.ix-ttl { font-size: 14px; line-height: 21px; margin-bottom: 12px; }
+.ix-ttl b { font-weight: 600; }
+/* the production trip card (design-export/trip-card.html), self-contained so it does not depend on site.css */
+.ix-trip { position: relative; margin-bottom: 16px; padding: 16px; border: 1px solid #E2E2E2; border-radius: 12px; background: #fff; }
+.ix-c-top { display: flex; align-items: center; height: 28px; font-size: 14px; font-weight: 500; color: #000; min-width: 0; }
+.ix-c-top svg { width: 16px; height: 16px; flex: none; margin-right: 8px; color: #6E6E6E; }
+.ix-op { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ix-price { flex: none; margin-left: 12px; padding-left: 12px; border-left: 1px solid #E2E2E2; font-size: 14px; line-height: 20px; font-weight: 600; color: #F15B2D; white-space: nowrap; }
+.ix-c-times { display: flex; gap: 14px; padding-top: 32px; }
+.ix-c-times > p { font-size: 20px; line-height: 28px; font-variant-numeric: tabular-nums; }
+.ix-c-line { flex: 1; display: flex; align-items: center; height: 28px; }
+.ix-c-line svg { width: 18px; height: 18px; flex: none; }
+.ix-c-line .ring { color: #F15B2D; }
+.ix-c-rail { position: relative; flex: 1; height: 1px; background: #E2E2E2; }
+.ix-c-rail i { position: absolute; bottom: 100%; left: 50%; margin-bottom: 14px; transform: translateX(-50%); font: 500 12px/16px var(--adm-font); color: #4B4B4B; white-space: nowrap; }
+.ix-c-rail span { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%); padding: 4px 12px; border: 1px solid #E2E2E2; border-radius: 8px; background: #fff; font-size: 12px; line-height: 18px; font-weight: 500; color: #4B4B4B; }
+.ix-c-towns { display: flex; justify-content: space-between; gap: 12px; }
+.ix-c-towns > div:last-child { text-align: right; }
+.ix-c-towns b { display: block; font-size: 16px; line-height: 24px; font-weight: 700; }
+.ix-c-towns small { display: block; font-size: 12px; line-height: 18px; color: #6E6E6E; }
+.ix-dim { background: #f5f5f5 !important; }
+.ix-dim > .ix-fade { opacity: .5; }
+.ix-foot { margin-top: 20px; }
+.ix-dash { display: block; height: 1px; margin-bottom: 16px; background: repeating-linear-gradient(90deg, #E2E2E2 0 10px, transparent 10px 21px); }
+.ix-pill { height: 36px; padding: 0 16px; border-radius: 9999px; border: 1px solid #E2E2E2; background: #fff; font-size: 14px; font-weight: 500; color: #2c2c2c; cursor: pointer; transition: background-color .15s; }
+.ix-pill:hover { background: #f5f5f5; }
+.ix-pill.buy { border-color: #F15B2D; background: #F15B2D; color: #fff; font-weight: 600; }
+.ix-pill.buy:hover { background: rgb(241 91 45 / .9); }
+.ix-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ix-q { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.ix-q > p { font-size: 14px; font-weight: 500; line-height: 24px; }
+.ix-q .ix-th { display: flex; flex-wrap: wrap; gap: 8px; }
+.adm-main .ix-legal { margin-top: 32px; font-size: 12px; line-height: 18px; color: #8E8E8E; }
+.ix-why { font-size: 12px; line-height: 18px; color: #4b4b4b; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ix-more { width: 100%; height: 40px; border-radius: 8px; border: 1px solid #E2E2E2; background: #fff; font-size: 14px; font-weight: 600; color: #2c2c2c; }
+.ix-more:hover { background: #f5f5f5; }
+.ix-oplogo { display: block; width: 150px; height: auto; margin-bottom: 12px; }
+.ix-ans { display: grid; gap: 8px; margin-top: 12px; }
+.ix-ans button { width: 100%; min-height: 40px; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 8px; border: 1px solid #E2E2E2; background: #fff; font-size: 14px; font-weight: 600; color: #2c2c2c; }
+.ix-ans button:hover { background: #f5f5f5; }
+.ix-ans button.p { background: var(--ix-or); border-color: var(--ix-or); color: #fff; }
+.ix-ans button[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ix-or); }
+.ix-ans svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.5; }
+.ix-res2 { margin-top: 12px; padding: 8px 12px; border-radius: 8px; background: #f5f5f5; font-size: 12px; line-height: 18px; color: #2c2c2c; }
+.ix-sm { font-size: 14px; line-height: 21px; }
+.ix-xs { font-size: 12px; line-height: 18px; color: #4b4b4b; }
+/* proof charts, admin colours */
+.adm-stat b.ix-big { font-size: 40px; line-height: 1.1; font-weight: 600; font-variant-numeric: tabular-nums; margin: 8px 0; }
+.ix-cap { font-size: 12px; line-height: 18px; color: var(--adm-neutral); margin-top: 12px; }
+.ix-p { font-size: 14px; line-height: 21px; }
+.ix-mut { font-size: 14px; color: var(--adm-neutral); }
+.hb { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 12px; align-items: center; margin: 8px 0; font-size: 13px; color: var(--ix-ctext); }
+.hbw .hb { grid-template-columns: 240px minmax(0, 1fr); }
+.hb-track { display: flex; align-items: center; gap: 8px; background: var(--adm-bg); height: 20px; border-radius: 3px; }
+.hb-bar { height: 100%; background: var(--ix-chart); border-radius: 3px; }
+.hb-bar.g { background: var(--ix-cmp); }
+.hb b { font-weight: 600; color: var(--adm-text); font-variant-numeric: tabular-nums; }
+.vbars { position: relative; display: flex; justify-content: space-around; align-items: flex-end; gap: 2px; height: 180px; margin: 24px 0 0 36px; border-bottom: 1px solid var(--ix-grid); }
+.vbars .gl { position: absolute; left: 0; right: 0; border-top: 1px solid var(--ix-grid); }
+.vbars .gl span { position: absolute; right: 100%; margin-right: 6px; transform: translateY(-50%); font-size: 12px; color: var(--ix-ctext); }
+.vbars .vb { flex: 1; max-width: 40px; background: var(--ix-chart); border-radius: 3px 3px 0 0; position: relative; }
+.vbars .vb span { position: absolute; bottom: 100%; left: 0; right: 0; text-align: center; font-size: 12px; color: var(--ix-ctext); padding-bottom: 2px; font-variant-numeric: tabular-nums; }
+.xl { display: flex; gap: 2px; margin-left: 36px; }
+.xl span { flex: 1; text-align: center; font-size: 12px; color: var(--ix-ctext); padding-top: 4px; font-variant-numeric: tabular-nums; }
+@media (max-width: 719px) { .hbw .hb, .hb { grid-template-columns: 110px minmax(0, 1fr); } }
+.ix-opmsg{text-align:left;margin-top:14px;border:1px solid #e6e6e6;border-left:3px solid #f15b2d;border-radius:8px;padding:12px 14px;background:#fafafa;font-size:13px;line-height:19px}.ix-opmsg p{margin-top:4px;text-align:left!important}.ix-opmsg .ix-body{white-space:pre-wrap;font:13px/19px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;margin:6px 0 10px;color:#333}.ix-to{color:#555}.ix-opmsg-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-weight:600;font-size:12px;color:#555;margin-bottom:4px}.ix-opmsg-h span{font-weight:400;color:#888}
+</style>
+</head>
+<body class="adm">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="a-board" viewBox="0 0 24 24"><g id="bus"> <g id="Union"> <path d="M7.5 16C8.32843 16 9 15.3284 9 14.5C9 13.6716 8.32843 13 7.5 13C6.67157 13 6 13.6716 6 14.5C6 15.3284 6.67157 16 7.5 16Z" fill="currentColor" /> <path d="M18 14.5C18 15.3284 17.3284 16 16.5 16C15.6716 16 15 15.3284 15 14.5C15 13.6716 15.6716 13 16.5 13C17.3284 13 18 13.6716 18 14.5Z" fill="currentColor" /> <path fill-rule="evenodd" clip-rule="evenodd" d="M3.25 6C3.25 3.92893 4.92893 2.25 7 2.25H17C19.0711 2.25 20.75 3.92893 20.75 6V16C20.75 16.854 20.3608 17.617 19.75 18.1214V20C19.75 20.9665 18.9665 21.75 18 21.75H17C16.0335 21.75 15.25 20.9665 15.25 20V18.75H8.75V20C8.75 20.9665 7.9665 21.75 7 21.75H6C5.0335 21.75 4.25 20.9665 4.25 20V18.1214C3.63925 17.617 3.25 16.854 3.25 16V6ZM4.75 6C4.75 4.75736 5.75736 3.75 7 3.75H17C18.2426 3.75 19.25 4.75736 19.25 6V10.25H4.75V6ZM16.75 18.75V20C16.75 20.1381 16.8619 20.25 17 20.25H18C18.1381 20.25 18.25 20.1381 18.25 20V18.7388C18.1677 18.7462 18.0843 18.75 18 18.75H16.75ZM18 17.25C18.6904 17.25 19.25 16.6904 19.25 16V11.75H4.75V16C4.75 16.6904 5.30964 17.25 6 17.25H18ZM7.25 20V18.75H6C5.91573 18.75 5.83234 18.7462 5.75 18.7388V20C5.75 20.1381 5.86193 20.25 6 20.25H7C7.13807 20.25 7.25 20.1381 7.25 20Z" fill="currentColor" /> </g> </g></symbol>
+<symbol id="a-road" viewBox="0 0 18 18"><path d="M9.00026 17.07C7.89025 17.07 6.77275 16.65 5.90275 15.8175C3.69025 13.6875 1.24525 10.29 2.16775 6.2475C3.00025 2.58 6.20275 0.9375 9.00026 0.9375C9.00026 0.9375 9.00026 0.9375 9.00776 0.9375C11.8053 0.9375 15.0078 2.58 15.8403 6.255C16.7553 10.2975 14.3103 13.6875 12.0978 15.8175C11.2278 16.65 10.1103 17.07 9.00026 17.07ZM9.00026 2.0625C6.81775 2.0625 4.01275 3.225 3.27025 6.495C2.46025 10.0275 4.68025 13.0725 6.69025 15C7.98775 16.2525 10.0203 16.2525 11.3178 15C13.3203 13.0725 15.5403 10.0275 14.7453 6.495C13.9953 3.225 11.1828 2.0625 9.00026 2.0625Z" fill="currentColor" /> <path d="M10.5004 10.2826C10.3579 10.2826 10.2154 10.2301 10.1029 10.1176L7.13285 7.14758C6.91535 6.93008 6.91535 6.57008 7.13285 6.35258C7.35035 6.13508 7.71035 6.13508 7.92785 6.35258L10.8979 9.32258C11.1154 9.54008 11.1154 9.90008 10.8979 10.1176C10.7854 10.2226 10.6429 10.2826 10.5004 10.2826Z" fill="currentColor" /> <path d="M7.50008 10.3119C7.35758 10.3119 7.21508 10.2594 7.10258 10.1469C6.88508 9.92937 6.88508 9.56937 7.10258 9.35187L10.0726 6.38187C10.2901 6.16438 10.6501 6.16438 10.8676 6.38187C11.0851 6.59937 11.0851 6.95937 10.8676 7.17687L7.89758 10.1469C7.78508 10.2594 7.64258 10.3119 7.50008 10.3119Z" fill="currentColor" /></symbol>
+<symbol id="a-team" viewBox="0 0 16 16"><g id="file-image-list"> <g id="Union"> <path d="M4.66659 4.66634C4.2984 4.66634 3.99992 4.96482 3.99992 5.33301V6.66634C3.99992 7.03453 4.2984 7.33301 4.66659 7.33301H5.99992C6.36811 7.33301 6.66659 7.03453 6.66659 6.66634V5.33301C6.66659 4.96482 6.36811 4.66634 5.99992 4.66634H4.66659Z" fill="currentColor" /> <path d="M3.99992 9.33301C3.99992 8.96482 4.2984 8.66634 4.66659 8.66634H5.99992C6.36811 8.66634 6.66659 8.96482 6.66659 9.33301V10.6663C6.66659 11.0345 6.36811 11.333 5.99992 11.333H4.66659C4.2984 11.333 3.99992 11.0345 3.99992 10.6663V9.33301Z" fill="currentColor" /> <path d="M8.66659 4.83301C8.39044 4.83301 8.16659 5.05687 8.16659 5.33301C8.16659 5.60915 8.39044 5.83301 8.66659 5.83301H11.9999C12.2761 5.83301 12.4999 5.60915 12.4999 5.33301C12.4999 5.05687 12.2761 4.83301 11.9999 4.83301L8.66659 4.83301Z" fill="currentColor" /> <path d="M8.16659 7.99967C8.16659 7.72353 8.39044 7.49967 8.66659 7.49967L11.9999 7.49967C12.2761 7.49967 12.4999 7.72353 12.4999 7.99967C12.4999 8.27582 12.2761 8.49967 11.9999 8.49967L8.66659 8.49967C8.39044 8.49967 8.16659 8.27582 8.16659 7.99967Z" fill="currentColor" /> <path d="M8.66659 10.1663C8.39044 10.1663 8.16659 10.3902 8.16659 10.6663C8.16659 10.9425 8.39044 11.1663 8.66659 11.1663L11.9999 11.1663C12.2761 11.1663 12.4999 10.9425 12.4999 10.6663C12.4999 10.3902 12.2761 10.1663 11.9999 10.1663L8.66659 10.1663Z" fill="currentColor" /> <path fill-rule="evenodd" clip-rule="evenodd" d="M1.33325 3.33301C1.33325 2.22844 2.22868 1.33301 3.33325 1.33301H12.6666C13.7712 1.33301 14.6666 2.22844 14.6666 3.33301V12.6663C14.6666 13.7709 13.7712 14.6663 12.6666 14.6663H3.33325C2.22868 14.6663 1.33325 13.7709 1.33325 12.6663V3.33301ZM3.33325 2.33301H12.6666C13.2189 2.33301 13.6666 2.78072 13.6666 3.33301V12.6663C13.6666 13.2186 13.2189 13.6663 12.6666 13.6663H3.33325C2.78097 13.6663 2.33325 13.2186 2.33325 12.6663V3.33301C2.33325 2.78072 2.78097 2.33301 3.33325 2.33301Z" fill="currentColor" /> </g> </g></symbol>
+<symbol id="a-rider" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M16.4619 8.03368C15.2729 8.03368 14.3619 8.94226 14.3619 10C14.3619 11.0578 15.2729 11.9664 16.4619 11.9664C17.6509 11.9664 18.5619 11.0578 18.5619 10C18.5619 8.94226 17.6509 8.03368 16.4619 8.03368ZM13.1619 10C13.1619 8.22284 14.6683 6.83368 16.4619 6.83368C18.2555 6.83368 19.7619 8.22284 19.7619 10C19.7619 11.7772 18.2555 13.1664 16.4619 13.1664C14.6683 13.1664 13.1619 11.7772 13.1619 10ZM13.2008 14.9658C13.2008 14.6344 13.4694 14.3658 13.8008 14.3658H18.3008C20.0945 14.3658 21.6008 15.7556 21.6008 17.5334C21.6008 18.6748 20.6755 19.6001 19.5341 19.6001H15C14.6686 19.6001 14.4 19.3314 14.4 19.0001C14.4 18.6687 14.6686 18.4001 15 18.4001H19.5341C20.0127 18.4001 20.4008 18.012 20.4008 17.5334C20.4008 16.4746 19.4894 15.5658 18.3008 15.5658H13.8008C13.4694 15.5658 13.2008 15.2971 13.2008 14.9658Z" fill="currentColor" /> <path fill-rule="evenodd" clip-rule="evenodd" d="M8.49999 4.60002C6.65223 4.60002 5.19999 6.02698 5.19999 7.73291C5.19999 9.43884 6.65223 10.8658 8.49999 10.8658C10.3478 10.8658 11.8 9.43884 11.8 7.73291C11.8 6.02698 10.3478 4.60002 8.49999 4.60002ZM3.99999 7.73291C3.99999 5.31525 6.03956 3.40002 8.49999 3.40002C10.9604 3.40002 13 5.31525 13 7.73291C13 10.1506 10.9604 12.0658 8.49999 12.0658C6.03956 12.0658 3.99999 10.1506 3.99999 7.73291ZM5.89999 14.732C4.05266 14.732 2.59999 16.1594 2.59999 17.8667V18C2.59999 18.7732 3.2268 19.4 3.99999 19.4H13C13.7732 19.4 14.4 18.7732 14.4 18V17.8667C14.4 16.1594 12.9473 14.732 11.1 14.732H5.89999ZM1.39999 17.8667C1.39999 15.4481 3.43951 13.532 5.89999 13.532H11.1C13.5605 13.532 15.6 15.4481 15.6 17.8667V18C15.6 19.436 14.4359 20.6 13 20.6H3.99999C2.56405 20.6 1.39999 19.436 1.39999 18V17.8667Z" fill="currentColor" /></symbol>
+<symbol id="a-operator" viewBox="0 0 18 18"><path d="M12.75 6.375C12.75 4.30393 11.071 2.625 9 2.625C6.92893 2.625 5.25 4.30393 5.25 6.375C5.25 8.44605 6.92893 10.125 9 10.125C11.071 10.125 12.75 8.44605 12.75 6.375Z" stroke="#2C2C2C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none" /> <path d="M14.25 15.375C14.25 12.4755 11.8995 10.125 9 10.125C6.10051 10.125 3.75 12.4755 3.75 15.375" stroke="#2C2C2C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none" /></symbol>
+<symbol id="a-proof" viewBox="0 0 18 18"><path d="M13.2451 17.0027C12.8476 17.0027 12.3376 16.8752 11.7001 16.5002L9.45759 15.1727C9.22509 15.0377 8.77509 15.0377 8.55009 15.1727L6.30009 16.5002C4.97259 17.2877 4.19259 16.9727 3.84009 16.7177C3.49509 16.4627 2.95509 15.8102 3.30759 14.3102L3.84009 12.0077C3.90009 11.7677 3.78009 11.3552 3.60009 11.1752L1.74009 9.31524C0.810088 8.38523 0.885088 7.59023 1.01259 7.20023C1.14009 6.81024 1.54509 6.12023 2.83509 5.90273L5.22759 5.50523C5.45259 5.46773 5.77509 5.22773 5.87259 5.02523L7.20009 2.37773C7.80009 1.17023 8.58759 0.990234 9.00009 0.990234C9.41259 0.990234 10.2001 1.17023 10.8001 2.37773L12.1201 5.01773C12.2251 5.22023 12.5476 5.46023 12.7726 5.49773L15.1651 5.89523C16.4626 6.11273 16.8676 6.80273 16.9876 7.19273C17.1076 7.58273 17.1826 8.37773 16.2601 9.30773L14.4001 11.1752C14.2201 11.3552 14.1076 11.7602 14.1601 12.0077L14.6926 14.3102C15.0376 15.8102 14.5051 16.4627 14.1601 16.7177C13.9726 16.8527 13.6726 17.0027 13.2451 17.0027ZM9.00009 13.9427C9.36759 13.9427 9.73509 14.0327 10.0276 14.2052L12.2701 15.5327C12.9226 15.9227 13.3351 15.9227 13.4926 15.8102C13.6501 15.6977 13.7626 15.3002 13.5976 14.5652L13.0651 12.2627C12.9226 11.6402 13.1551 10.8377 13.6051 10.3802L15.4651 8.52023C15.8326 8.15273 15.9976 7.79274 15.9226 7.54523C15.8401 7.29773 15.4951 7.09523 14.9851 7.01273L12.5926 6.61523C12.0151 6.51773 11.3851 6.05273 11.1226 5.52773L9.80259 2.88773C9.56259 2.40773 9.26259 2.12273 9.00009 2.12273C8.73759 2.12273 8.43759 2.40773 8.20509 2.88773L6.87759 5.52773C6.61509 6.05273 5.98509 6.51773 5.40759 6.61523L3.02259 7.01273C2.51259 7.09523 2.16759 7.29773 2.08509 7.54523C2.00259 7.79274 2.17509 8.16023 2.54259 8.52023L4.40259 10.3802C4.85259 10.8302 5.08509 11.6402 4.94259 12.2627L4.41009 14.5652C4.23759 15.3077 4.35759 15.6977 4.51509 15.8102C4.67259 15.9227 5.07759 15.9152 5.73759 15.5327L7.98009 14.2052C8.26509 14.0327 8.63259 13.9427 9.00009 13.9427Z" fill="currentColor" /></symbol>
+<symbol id="a-changes" viewBox="0 0 20 20"><path fill-rule="evenodd" clip-rule="evenodd" d="M16.7637 7.45379C17.6587 6.55883 17.6587 5.10783 16.7637 4.21288L15.7874 3.23657C14.8925 2.34162 13.4415 2.34162 12.5465 3.23657L11.2255 4.55754C11.2257 4.55737 11.2254 4.55771 11.2255 4.55754C11.2254 4.55772 11.2247 4.5584 11.2245 4.55857L2.5465 13.2366C2.11673 13.6663 1.87529 14.2492 1.87529 14.857V17.0833C1.87529 17.6586 2.34166 18.125 2.91696 18.125H5.14327C5.75106 18.125 6.33395 17.8836 6.76372 17.4538L16.7637 7.45379ZM15.8798 6.5699C16.2866 6.16311 16.2866 5.50356 15.8798 5.09676L14.9035 4.12045C14.4967 3.71366 13.8372 3.71366 13.4304 4.12045L12.5508 5L15.0003 7.44945L15.8798 6.5699ZM11.667 5.88388L3.43039 14.1205C3.23504 14.3158 3.12529 14.5808 3.12529 14.857V16.875H5.14327C5.41954 16.875 5.68449 16.7653 5.87984 16.5699L14.1164 8.33333L11.667 5.88388Z" fill="currentColor" /></symbol>
+<symbol id="a-info" viewBox="0 0 18 18"><path d="M9 17.0625C4.5525 17.0625 0.9375 13.4475 0.9375 9C0.9375 4.5525 4.5525 0.9375 9 0.9375C13.4475 0.9375 17.0625 4.5525 17.0625 9C17.0625 13.4475 13.4475 17.0625 9 17.0625ZM9 2.0625C5.175 2.0625 2.0625 5.175 2.0625 9C2.0625 12.825 5.175 15.9375 9 15.9375C12.825 15.9375 15.9375 12.825 15.9375 9C15.9375 5.175 12.825 2.0625 9 2.0625Z" fill="currentColor" /> <path d="M9 10.3125C8.6925 10.3125 8.4375 10.0575 8.4375 9.75V6C8.4375 5.6925 8.6925 5.4375 9 5.4375C9.3075 5.4375 9.5625 5.6925 9.5625 6V9.75C9.5625 10.0575 9.3075 10.3125 9 10.3125Z" fill="currentColor" /> <path d="M9 12.7502C8.9025 12.7502 8.805 12.7277 8.715 12.6902C8.625 12.6527 8.5425 12.6002 8.4675 12.5327C8.4 12.4577 8.3475 12.3827 8.31 12.2852C8.2725 12.1952 8.25 12.0977 8.25 12.0002C8.25 11.9027 8.2725 11.8052 8.31 11.7152C8.3475 11.6252 8.4 11.5427 8.4675 11.4677C8.5425 11.4002 8.625 11.3477 8.715 11.3102C8.895 11.2352 9.105 11.2352 9.285 11.3102C9.375 11.3477 9.4575 11.4002 9.5325 11.4677C9.6 11.5427 9.6525 11.6252 9.69 11.7152C9.7275 11.8052 9.75 11.9027 9.75 12.0002C9.75 12.0977 9.7275 12.1952 9.69 12.2852C9.6525 12.3827 9.6 12.4577 9.5325 12.5327C9.4575 12.6002 9.375 12.6527 9.285 12.6902C9.195 12.7277 9.0975 12.7502 9 12.7502Z" fill="currentColor" /></symbol>
+<symbol id="a-bus" viewBox="0 0 16 16"><path d="M5.625 12C6.24632 12 6.75 11.4963 6.75 10.875C6.75 10.2537 6.24632 9.75 5.625 9.75C5.00368 9.75 4.5 10.2537 4.5 10.875C4.5 11.4963 5.00368 12 5.625 12Z" fill="currentColor" /> <path d="M13.5 10.875C13.5 11.4963 12.9963 12 12.375 12C11.7537 12 11.25 11.4963 11.25 10.875C11.25 10.2537 11.7537 9.75 12.375 9.75C12.9963 9.75 13.5 10.2537 13.5 10.875Z" fill="currentColor" /> <path fill-rule="evenodd" clip-rule="evenodd" d="M2.4375 4.5C2.4375 2.9467 3.6967 1.6875 5.25 1.6875H12.75C14.3033 1.6875 15.5625 2.9467 15.5625 4.5V12C15.5625 12.6405 15.2706 13.2128 14.8125 13.5911V15C14.8125 15.7249 14.2249 16.3125 13.5 16.3125H12.75C12.0251 16.3125 11.4375 15.7249 11.4375 15V14.0625H6.5625V15C6.5625 15.7249 5.97487 16.3125 5.25 16.3125H4.5C3.77513 16.3125 3.1875 15.7249 3.1875 15V13.5911C2.72944 13.2128 2.4375 12.6405 2.4375 12V4.5ZM3.5625 4.5C3.5625 3.56802 4.31802 2.8125 5.25 2.8125H12.75C13.682 2.8125 14.4375 3.56802 14.4375 4.5V7.6875H3.5625V4.5ZM12.5625 14.0625V15C12.5625 15.1036 12.6464 15.1875 12.75 15.1875H13.5C13.6036 15.1875 13.6875 15.1036 13.6875 15V14.0541C13.6257 14.0597 13.5632 14.0625 13.5 14.0625H12.5625ZM13.5 12.9375C14.0178 12.9375 14.4375 12.5178 14.4375 12V8.8125H3.5625V12C3.5625 12.5178 3.98223 12.9375 4.5 12.9375H13.5ZM5.4375 15V14.0625H4.5C4.4368 14.0625 4.37426 14.0597 4.3125 14.0541V15C4.3125 15.1036 4.39645 15.1875 4.5 15.1875H5.25C5.35355 15.1875 5.4375 15.1036 5.4375 15Z" fill="currentColor" /></symbol>
+<symbol id="a-x" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="a-check" viewBox="0 0 24 24"><path d="M4.5 12.75l6 6 9-13.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="s-bus" viewBox="0 0 18 18"><path fill="none" stroke="#2C2C2C" stroke-linecap="round" stroke-linejoin="round" d="M11.9 2.25H7.72c-2.22 0-3.330 0-4.02.66S3 4.63 3 6.750l.08 4.5h8.83c1.67 0 2.5 0 2.85-.43q.15-.18.21-.4c.15-.53-.35-1.17-1.350-2.44-.41-.53-.62-.8-.66-1.1v-.26c.04-.3.25-.57.66-1.1 1-1.27 1.5-1.9 1.350-2.44a1 1 0 0 0-.2-.4c-.36-.43-1.2-.43-2.86-.43"/><path fill="none" stroke="#2C2C2C" stroke-linecap="round" stroke-linejoin="round" d="M3 15.75V6"/></symbol>
+<symbol id="s-ring" viewBox="0 0 18 18"><circle cx="9" cy="9" r="4.5" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+<symbol id="s-pin" viewBox="0 0 18 18"><path fill="currentColor" fill-rule="evenodd" d="M9.92 15.04c1.38-1.56 3.41-4.32 3.41-7.04 0-2.76-2.09-5-4.66-5S4 5.240 4 8c0 2.72 2.03 5.480 3.41 7.04.68.77 1.830.77 2.51 0M8.67 9.67a2 2 0 1 0 0-4 2 2 0 0 0 0 4" clip-rule="evenodd"/></symbol>
+</svg>
+<header class="adm-top">
+  <div style="display:flex;align-items:center;min-width:0">
+    <a class="adm-logo" href="#team"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAyNi4xLjAsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjxzdmcgdmVyc2lvbj0iMS4xIiBpZD0iTGF5ZXJfMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeD0iMHB4IiB5PSIwcHgiDQoJIHZpZXdCb3g9IjAgMCA3NzIgMTM2IiBzdHlsZT0iZW5hYmxlLWJhY2tncm91bmQ6bmV3IDAgMCA3NzIgMTM2OyIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+DQo8c3R5bGUgdHlwZT0idGV4dC9jc3MiPg0KCS5zdDB7ZmlsbDp1cmwoI1NWR0lEXzFfKTt9DQoJLnN0MXtmaWxsOnVybCgjU1ZHSURfMDAwMDAxMzIwNjk1NDcwNDc1Nzg0MjUyNzAwMDAwMDcxMDE0NDY0MTY3NjAzOTY3MjVfKTt9DQoJLnN0MntmaWxsOiNEMUQyRDI7fQ0KCS5zdDN7ZmlsbDp1cmwoI1NWR0lEXzAwMDAwMTUyMjUxMDk0MDI3MDczMzcyNzgwMDAwMDAxNjk0MDc0ODMzOTM1MTk2MDUyXyk7fQ0KCS5zdDR7ZmlsbDp1cmwoI1NWR0lEXzAwMDAwMTI4NDcyNjAwMDM5NjI3NTg0NjgwMDAwMDE4MDI2NzQ3NDQ5MDEyOTI5OTcyXyk7fQ0KCS5zdDV7ZmlsbDp1cmwoI1NWR0lEXzAwMDAwMDY3OTU4NTY5MjM0MzQ3NzY1NzQwMDAwMDA3MDU1ODAxMTM3Mjk1NzQ4MjY2Xyk7fQ0KCS5zdDZ7ZmlsbDp1cmwoI1NWR0lEXzAwMDAwMTUyMjM5MDQ2MzUwMDM5NjUxODAwMDAwMDA5NjA3Nzc5NTc1MzA4NjA1ODUyXyk7fQ0KCS5zdDd7ZmlsbDp1cmwoI1NWR0lEXzAwMDAwMDY1MDcxNzAwMzUxOTY4NzE1MjEwMDAwMDE0MzcyMzc0MzQ3NTQ1OTg5MDIwXyk7fQ0KCS5zdDh7ZmlsbDp1cmwoI1NWR0lEXzAwMDAwMTAzOTc2ODE4MTgwOTYyMjM4OTMwMDAwMDA3NTA5MjAwNjU4NTYzNjQ2ODU4Xyk7fQ0KPC9zdHlsZT4NCjxnPg0KCTxsaW5lYXJHcmFkaWVudCBpZD0iU1ZHSURfMV8iIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iMzEuMzU5NiIgeTE9IjkuMjMwNiIgeDI9IjcxLjc5MzMiIHkyPSI5LjIzMDYiPg0KCQk8c3RvcCAgb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjojRUQyRTdCIi8+DQoJCTxzdG9wICBvZmZzZXQ9IjEiIHN0eWxlPSJzdG9wLWNvbG9yOiNGMDVBMkMiLz4NCgk8L2xpbmVhckdyYWRpZW50Pg0KCTxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0zNy40NiwzLjEzYy0zLjM2LDAtNi4xLDIuNzQtNi4xLDYuMXMyLjc1LDYuMSw2LjEsNi4xaDI4LjIzYzMuMzYsMCw2LjEtMi43NCw2LjEtNi4xcy0yLjc1LTYuMS02LjEtNi4xDQoJCUgzNy40NnoiLz4NCgkNCgkJPGxpbmVhckdyYWRpZW50IGlkPSJTVkdJRF8wMDAwMDA2NzkxNjI4MDkyOTg4MzcwODUxMDAwMDAwMDUyNTQ1NzI4NDk4MzQ2NTYxOF8iIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iNi44MzcyIiB5MT0iNzYuODM5NiIgeDI9Ijk2LjMxODUiIHkyPSI3Ni44Mzk2Ij4NCgkJPHN0b3AgIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6I0VEMkU3QiIvPg0KCQk8c3RvcCAgb2Zmc2V0PSIxIiBzdHlsZT0ic3RvcC1jb2xvcjojRjA1QTJDIi8+DQoJPC9saW5lYXJHcmFkaWVudD4NCgk8cGF0aCBzdHlsZT0iZmlsbDp1cmwoI1NWR0lEXzAwMDAwMDY3OTE2MjgwOTI5ODgzNzA4NTEwMDAwMDAwNTI1NDU3Mjg0OTgzNDY1NjE4Xyk7IiBkPSJNMTcuODQsOTMuODVWNDkuMzgNCgkJYzAtOS42Myw3Ljg0LTE3LjQ2LDE3LjQ3LTE3LjQ2aDMyLjU0YzkuNjMsMCwxNy40Niw3LjgzLDE3LjQ2LDE3LjQ2djQ0LjQ3YzAsOS42My03LjgzLDE3LjQ2LTE3LjQ2LDE3LjQ2SDM1LjMxDQoJCUMyNS42OCwxMTEuMzEsMTcuODQsMTAzLjQ4LDE3Ljg0LDkzLjg1IE0zNS4zMSwyMC45MWMtMTUuNywwLTI4LjQ3LDEyLjc3LTI4LjQ3LDI4LjQ3djQ0LjQ3YzAsMTQuMjEsMTAuNDcsMjUuOTgsMjQuMSwyOC4xdjQuNzMNCgkJYzAsMy4zNSwyLjc1LDYuMSw2LjEsNi4xYzMuMzYsMCw2LjEtMi43NSw2LjEtNi4xdi00LjM1aDE2Ljg4djQuMzVjMCwzLjM1LDIuNzUsNi4xLDYuMSw2LjFjMy4zNiwwLDYuMS0yLjc1LDYuMS02LjF2LTQuNzMNCgkJYzEzLjYyLTIuMTEsMjQuMS0xMy44OSwyNC4xLTI4LjFWNDkuMzhjMC0xNS43LTEyLjc3LTI4LjQ3LTI4LjQ3LTI4LjQ3SDM1LjMxeiIvPg0KCTxwYXRoIGNsYXNzPSJzdDIiIGQ9Ik0xODcuNDIsMTI2LjI4YzIuNjEtMy4yMSwzLjk0LTcuNzcsMy45NC0xMy41N1YzMy43NmgtOC43NGwtMC40Niw2LjcybC0wLjQzLTAuNjgNCgkJYy0zLjExLTQuODUtOC42Ny03LjMxLTE2LjUzLTcuMzFjLTcuODgsMC0xNC4yOCwyLjI2LTE5LjAyLDYuNzNjLTQuNzQsNC40Ni03LjE0LDEwLjgzLTcuMTQsMTguOTR2MjAuODkNCgkJYzAsOC40OSwyLjI4LDE1LjAzLDYuNzksMTkuNDRjNC41MSw0LjQxLDEwLjgzLDYuNjUsMTguODEsNi42NWM3Ljk1LDAsMTMuNTUtMi42NSwxNi42Ny03Ljg2bDAuNDktMC44M3YxNS40MQ0KCQljMCw3LjItMy4xOCwxMS43OC05LjQ2LDEzLjY0bDIuMzcsNy4zNkMxODAuNTcsMTMxLjY2LDE4NC44NSwxMjkuNDUsMTg3LjQyLDEyNi4yOCBNMTc3LjE3LDkxLjIzYy0zLjA4LDMuMjctNy4yMiw0LjkyLTEyLjMyLDQuOTINCgkJYy01LjEsMC05LjEyLTEuNDctMTEuOTctNC4zNWMtMi44NC0yLjg5LTQuMjgtNy4wOC00LjI4LTEyLjQ1VjU4Ljg3YzAtNS43NSwxLjU2LTEwLjEzLDQuNjQtMTMuMDJjMy4wNy0yLjg4LDcuMDUtNC4zNSwxMS44Mi00LjM1DQoJCWM0Ljc2LDAsOC43OCwxLjM3LDExLjk1LDQuMDZjMy4xOCwyLjcxLDQuNzksNi43MSw0Ljc5LDExLjkxVjc3LjFDMTgxLjgsODMuMjEsMTgwLjI0LDg3Ljk3LDE3Ny4xNyw5MS4yMyIvPg0KCTxyZWN0IHg9IjIyOC41MyIgeT0iMzMuNzYiIGNsYXNzPSJzdDIiIHdpZHRoPSI5LjU2IiBoZWlnaHQ9IjY5LjcxIi8+DQoJPHBhdGggY2xhc3M9InN0MiIgZD0iTTIzNy4zMyw2LjA2Yy0xLjA3LTEuMDYtMi4zNS0xLjYxLTMuODEtMS42MWMtMS40NiwwLTIuNzcsMC41Ny0zLjg4LDEuNjdjLTEuMTEsMS4xMS0xLjY3LDIuMzktMS42NywzLjgxDQoJCWMwLDEuNDIsMC41NywyLjcsMS42NywzLjgxYzEuMTEsMS4xMSwyLjQxLDEuNjcsMy44OCwxLjY3YzEuNDYsMCwyLjc0LTAuNTQsMy44MS0xLjYxYzEuMDgtMS4wOCwxLjYtMi4zNSwxLjYtMy44OA0KCQlDMjM4LjkzLDguNDMsMjM4LjM5LDcuMTMsMjM3LjMzLDYuMDYiLz4NCgk8cGF0aCBjbGFzcz0ic3QyIiBkPSJNMjY1LjgzLDQ0LjE0YzIuNzktMS44NCw2LTIuNzgsOS41NC0yLjc4YzMuMzgsMCw0LjMxLDAuMDgsNy40MSwxLjA0bDIuMzgtOC45OQ0KCQljLTMuMzItMC42NC00LjM1LTAuNjQtNi45OS0wLjYzaC0wLjYzYy02LjM2LDAtMTEuNjgsMS41NC0xNS44Miw0LjU3bC0wLjQyLDAuMzF2LTMuOWgtOS4yOHY2OS43MWg5LjU2VjUxLjcyDQoJCUMyNjEuNTgsNDguNTYsMjYzLjAxLDQ2LDI2NS44Myw0NC4xNCIvPg0KCTxwYXRoIGNsYXNzPSJzdDIiIGQ9Ik0zNzcuOTMsMzMuNzZoLTE0Ljg2di03YzAtNS4zOSwxLjIxLTkuMDcsMy42MS0xMC45M2MyLjM3LTEuODUsNS4xMi0yLjc5LDguMTYtMi43OQ0KCQljMC45NCwwLDEuOTksMC4wOCwzLjEsMC4yNGwtMC4wNC04LjQ2Yy0wLjM2LTAuMS0wLjY1LTAuMi0wLjktMC4yOGMtMC43Ny0wLjI1LTEuMTItMC4zNi0yLjMtMC4zNmMtNC4xNCwwLTguMzUsMS4xMi0xMi40OSwzLjMzDQoJCWMtMi41NiwxLjI4LTQuNjksMy42Mi02LjMzLDYuOTZjLTEuNjYsMy4zNi0yLjUsNy41LTIuNSwxMi4yOXY3Ni43aDkuN3YtNjAuN2gxNC44NUwzNzcuOTMsMzMuNzZ6Ii8+DQoJPHBhdGggY2xhc3M9InN0MiIgZD0iTTIxMC4xNiw0LjQ2Yy0xLjUxLDAtMi44NCwwLjU0LTMuOTUsMS42MWMtMS4xMSwxLjA2LTEuNjcsMi4zNy0xLjY3LDMuODdjMCwxLjUzLDAuNTUsMi43OSwxLjY3LDMuODcNCgkJYzEuMTEsMS4wNywyLjQyLDEuNjEsMy44OCwxLjYxYzEuNDYsMCwyLjc0LTAuNTQsMy44MS0xLjZjMS4wOC0xLjA4LDEuNi0yLjM1LDEuNi0zLjg4YzAtMS41MS0wLjUyLTIuODEtMS41NC0zLjg4DQoJCUMyMTIuOTUsNSwyMTEuNjcsNC40NiwyMTAuMTYsNC40NiIvPg0KCTxwYXRoIGNsYXNzPSJzdDIiIGQ9Ik0yMTQuNjcsMzMuNzZoLTkuNTZ2NzYuOTljMCw0LjgxLTEuMiw4LjU1LTMuNTgsMTEuMTJjLTAuOTYsMC45Ni0yLjE2LDEuOC0zLjU4LDIuNTENCgkJYy0xLjI4LDAuNjQtMi4zMSwwLjk5LTMuMTUsMS4wNmwxLjgzLDcuMzNjNC45NS0wLjA1LDkuMTgtMS44MywxMi41Ny01LjMyYzMuNDQtMy41Myw1LjI4LTcuOTgsNS40Ni0xMy4yMVYzMy43NnoiLz4NCgk8cGF0aCBjbGFzcz0ic3QyIiBkPSJNMjg4LjcyLDY3LjAzYy0xLjE4LDIuMTktMS45NSw0LjU3LTIuMzEsNy4xMWMtMC4xMSwwLjk4LTAuMTgsMS44Ny0wLjIxLDIuNzFjLTAuMSwyLjc5LDAuMDgsNS45MywwLjU4LDkuODYNCgkJYzAuMTQsMS4xNSwwLjM3LDIuMywwLjcsMy42MWMyLjI1LDYuMiw3LjM0LDExLjEsMTMuNjIsMTMuMTFjMi4xMiwwLjY4LDQuMzEsMS4wMiw2LjUyLDEuMDJsMzIuMzksMGwwLjM1LTAuMDFsMC4wMS0wLjM2DQoJCWMwLjA0LTEuMzksMC4wMi0yLjgxLDAtNC4xN1Y5OS45Yy0wLjAxLTAuNjktMC4wMi0xLjM4LTAuMDItMi4wNmwtMC4wMi0zLjY4Yy0wLjA3LTEyLjkzLTAuMTQtMjUuMTQtMC4xOC0zOC4wN2wtMC4wMS0wLjcyDQoJCWMtMC4xNy0xLjA1LTAuMy0yLjYzLTAuMjktMy41OWwtMC4wMS0wLjA2Yy0xLjE3LTYuODMtNC4yNS0xMS4zMy05Ljk4LTE0LjU3Yy0wLjgxLTAuNDUtMS41Ny0wLjgzLTIuMzMtMS4xNg0KCQljLTAuODItMC4zNS0xLjY0LTAuNjUtMi40NS0wLjg4Yy0wLjktMC4yNS0xLjc5LTAuNDYtMi42NC0wLjYzYy0xLjAxLTAuMi0xLjktMC4zNC0yLjcxLTAuNDRjLTAuOTQtMC4xMi0xLjgyLTAuMi0yLjY3LTAuMjYNCgkJYy0wLjk4LTAuMDctMS44Ni0wLjEyLTIuNjktMC4xNWgwaC0wLjA0Yy0zLjUzLTAuMjEtNy4zNy0wLjE0LTExLjA4LTAuMDdsLTQuOTYsMC4wN3Y5LjUzaDE3LjY2YzExLjA0LDEuMjcsMTQuMSwzLjAyLDE0LjYyLDEyLjk2DQoJCWwwLjA0LDAuNjJsLTEuMzItMC4xNGMtMi4wNy0wLjE2LTQuNTItMC4zNC02LjkyLTAuNDZjLTIuMTQtMC4xLTQuMDgtMC4xNS01Ljg5LTAuMTVjLTAuNDIsMC0wLjgzLDAtMS4yNCwwLjAxDQoJCWMtMi41MSwwLjAyLTQuOTIsMC4xNi03LjE2LDAuMzljLTIuMzcsMC4yNS00LjU3LDAuNjMtNi41NiwxLjEzYy0zLjYsMS4wMy02LDIuMTgtOCwzLjgzQzI5MS45Nyw2Mi42NSwyOTAuNTMsNjQuMzUsMjg4LjcyLDY3LjAzDQoJCSBNMjk1LjQ2LDc3Ljk5YzAuMDEtMC41NSwwLjAzLTEuMDYsMC4wOC0xLjUyYzAuMDQtMC40OSwwLjEyLTAuOTcsMC4yMi0xLjQ4YzAuNDQtMi4xNywxLjM5LTQuMDksMi44My01LjY5DQoJCWMxLjQtMS41NiwzLjI4LTIuODMsNS42LTMuNzljMS44MS0wLjc1LDMuOTItMS4zMiw2LjI4LTEuNjljMi4zMS0wLjM3LDQuODktMC41NSw3LjY1LTAuNTRjMS45LDAuMDEsMy44NywwLjEsNS44NCwwLjI4DQoJCWMyLjQ3LDAuMjMsNC41NSwwLjU1LDUuODYsMC43OGwwLjYyLDAuMTFjMC4xNCwwLjAzLDAuMjgsMC4wNiwwLjQsMC4wOWwwLjIsMC4wNXYzMi44M2wtMTIuMi0wLjAydi0wLjI2bC0wLjAzLDAuMjYNCgkJYy0wLjc4LDAtMS41OSwwLjAxLTIuNC0wLjAxbC0wLjM0LDBjLTMuMTUtMC4wNS02LjEyLTAuMS04LjkzLTAuNzdjLTMuMzQtMC43OS01LjkyLTIuMzItOC4xLTQuNzljLTAuNTktMC42Ny0xLjEyLTEuMzktMS41NS0yLjEzDQoJCWMtMC40NC0wLjczLTAuODEtMS41Mi0xLjExLTIuMzZjLTAuMjgtMC43OS0wLjUtMS42Mi0wLjY1LTIuNDdjLTAuMTUtMC44My0wLjIzLTEuNzEtMC4yNS0yLjYybC0wLjAzLTIuMTJMMjk1LjQ2LDc3Ljk5eiIvPg0KCTxwYXRoIGNsYXNzPSJzdDIiIGQ9Ik0zNDAuNjQsOTkuOTFMMzQwLjY0LDk5LjkxeiIvPg0KCTxwYXRoIGNsYXNzPSJzdDIiIGQ9Ik0zODUuMjEsNjcuMDNjLTEuMTgsMi4xOS0xLjk1LDQuNTctMi4zMSw3LjExYy0wLjExLDAuOTctMC4xOCwxLjg2LTAuMjEsMi43MWMtMC4xLDIuNzksMC4wOCw1LjkzLDAuNTgsOS44Ng0KCQljMC4xNCwxLjE1LDAuMzcsMi4zLDAuNywzLjYxYzIuMjUsNi4yLDcuMzQsMTEuMSwxMy42MiwxMy4xMWMyLjEyLDAuNjgsNC4zMSwxLjAyLDYuNTIsMS4wMmwzMi4zOSwwbDAuMzUtMC4wMWwwLjAxLTAuMzYNCgkJYzAuMDQtMS4zOCwwLjAyLTIuNzksMC00LjE2Vjk5LjljLTAuMDEtMC42OS0wLjAyLTEuMzgtMC4wMi0yLjA2bC0wLjAyLTMuNTVjLTAuMDctMTIuOTUtMC4xNC0yNS4xOC0wLjE4LTM4LjJsLTAuMDEtMC43Mg0KCQljLTAuMTctMS4wNS0wLjMtMi42My0wLjI5LTMuNTlsLTAuMDEtMC4wNmMtMS4xNy02LjgzLTQuMjUtMTEuMzMtOS45OC0xNC41N2MtMC44MS0wLjQ1LTEuNTctMC44My0yLjMzLTEuMTYNCgkJYy0wLjgyLTAuMzUtMS42NC0wLjY1LTIuNDUtMC44OGMtMC45LTAuMjUtMS43OS0wLjQ2LTIuNjQtMC42M2MtMS4wMS0wLjItMS45LTAuMzQtMi43MS0wLjQ0Yy0wLjk0LTAuMTItMS44Mi0wLjItMi42Ny0wLjI2DQoJCWMtMC45OC0wLjA3LTEuODYtMC4xMi0yLjY5LTAuMTVoMGgtMC4wNGMtMy41My0wLjIxLTcuMzctMC4xNC0xMS4wOC0wLjA3bC00Ljk2LDAuMDd2OS41M2gxNy42NmMxMS4wNCwxLjI3LDE0LjEsMy4wMiwxNC42MiwxMi45Ng0KCQlsMC4wNCwwLjYybC0xLjMyLTAuMTRjLTIuMDctMC4xNi00LjUyLTAuMzQtNi45Mi0wLjQ2Yy0yLjE0LTAuMS00LjA4LTAuMTUtNS44OS0wLjE1Yy0wLjQyLDAtMC44MywwLTEuMjQsMC4wMQ0KCQljLTIuNTEsMC4wMi00LjkyLDAuMTYtNy4xNiwwLjM5Yy0yLjM3LDAuMjUtNC41NywwLjYzLTYuNTYsMS4xM2MtMy42LDEuMDMtNiwyLjE4LTgsMy44M0MzODguNDYsNjIuNjUsMzg3LjAyLDY0LjM1LDM4NS4yMSw2Ny4wMw0KCQkgTTM5MS45NSw3Ny45OWMwLjAxLTAuNTUsMC4wMy0xLjA2LDAuMDgtMS41MmMwLjA0LTAuNDksMC4xMi0wLjk3LDAuMjItMS40OGMwLjQ0LTIuMTcsMS4zOS00LjA5LDIuODMtNS42OQ0KCQljMS40LTEuNTYsMy4yOC0yLjgzLDUuNi0zLjc5YzEuODEtMC43NSwzLjkyLTEuMzIsNi4yOC0xLjY5YzIuMzEtMC4zNyw0Ljg5LTAuNTUsNy42NS0wLjU0YzEuOSwwLjAxLDMuODcsMC4xLDUuODQsMC4yOA0KCQljMi40NywwLjIzLDQuNTUsMC41NSw1Ljg2LDAuNzhsMC42MiwwLjExYzAuMTQsMC4wMywwLjI4LDAuMDYsMC40LDAuMDlsMC4yLDAuMDV2MzIuODNsLTEyLjItMC4wMnYtMC4yNmwtMC4wMywwLjI2DQoJCWMtMC43OCwwLTEuNTksMC4wMS0yLjQtMC4wMWwtMC4zNCwwYy0zLjE1LTAuMDUtNi4xMi0wLjEtOC45My0wLjc3Yy0zLjM0LTAuNzktNS45MS0yLjMyLTguMS00Ljc5Yy0wLjU5LTAuNjctMS4xMi0xLjM5LTEuNTUtMi4xMw0KCQljLTAuNDQtMC43Mi0wLjgxLTEuNTItMS4xMS0yLjM2Yy0wLjI4LTAuNzktMC41LTEuNjItMC42NS0yLjQ3Yy0wLjE1LTAuODMtMC4yMy0xLjcxLTAuMjUtMi42MmwtMC4wMy0yLjEyTDM5MS45NSw3Ny45OXoiLz4NCgkNCgkJPGxpbmVhckdyYWRpZW50IGlkPSJTVkdJRF8wMDAwMDE0NjQ2NDMyNDI5OTY3MDEyMzcyMDAwMDAwMDU3MTk2MTM5NzAwNTIwNTkyNV8iIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iNDIwLjg3MzgiIHkxPSIxMS45MjQ3IiB4Mj0iNzc0LjAzMTIiIHkyPSIxMzcuNzg0Ij4NCgkJPHN0b3AgIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6I0VEMkU3QiIvPg0KCQk8c3RvcCAgb2Zmc2V0PSIxIiBzdHlsZT0ic3RvcC1jb2xvcjojRjA1QTJDIi8+DQoJPC9saW5lYXJHcmFkaWVudD4NCgk8cGF0aCBzdHlsZT0iZmlsbDp1cmwoI1NWR0lEXzAwMDAwMTQ2NDY0MzI0Mjk5NjcwMTIzNzIwMDAwMDAwNTcxOTYxMzk3MDA1MjA1OTI1Xyk7IiBkPSJNNTgxLjUyLDk1LjA4bC0wLjM0LTAuMDENCgkJYy0zLjA4LTAuMDUtNi0wLjEtOC43LTAuNzRjLTMuMTItMC43NC01LjUyLTIuMTYtNy41Ni00LjQ2Yy0wLjU1LTAuNjItMS4wMy0xLjI4LTEuNDMtMS45N2MtMC40LTAuNjYtMC43NC0xLjQtMS4wMi0yLjE4DQoJCWMtMC4yNi0wLjc0LTAuNDctMS41MS0wLjYtMi4zYy0wLjE0LTAuNzgtMC4yMi0xLjYtMC4yMy0yLjQ0bC0wLjAzLTIuMWwwLjAxLTIuMTJjMC4wMS0wLjUxLDAuMDMtMSwwLjA4LTEuNDQNCgkJYzAuMDQtMC40NSwwLjExLTAuODksMC4yLTEuMzZjMC40MS0xLjk5LDEuMjctMy43NCwyLjU4LTUuMmMxLjI5LTEuNDQsMy4wNS0yLjYyLDUuMjEtMy41MmMxLjc0LTAuNzIsMy43Ny0xLjI3LDYuMDQtMS42Mw0KCQljMi4zMS0wLjM3LDQuODItMC41NCw3LjQ4LTAuNTJjMS44NywwLjAxLDMuODEsMC4xLDUuNzUsMC4yOGMyLjQ0LDAuMjMsNC40OCwwLjU1LDUuNzcsMC43N2wwLjM2LDAuMDdWOTUuMWwtMTAuODMtMC4wMXYtMC4wMQ0KCQlsLTAuNSwwLjAxYy0wLjI4LDAtMC41NSwwLTAuODMsMEM1ODIuNDYsOTUuMDgsNTgxLjk5LDk1LjA4LDU4MS41Miw5NS4wOCBNNTY4LjM0LDMxLjIybC02LDAuMDl2MTEuNjNoMTguNjQNCgkJYzEwLjMxLDEuMTksMTMuMDQsMi42NiwxMy42MSwxMS4zNGwtMC4xLTAuMDFjLTIuMDktMC4xNi00LjU2LTAuMzUtNi45NS0wLjQ1Yy0yLjY0LTAuMTItNC45OS0wLjE3LTcuMTktMC4xNA0KCQljLTIuNTUsMC4wMy00Ljk5LDAuMTYtNy4yNiwwLjRjLTIuNDMsMC4yNS00LjY5LDAuNjUtNi43NCwxLjE2Yy0zLjc2LDEuMDgtNi4yNiwyLjI4LTguMzgsNC4wM2MtMS42NSwxLjM3LTMuMTUsMy4xMy01LjAyLDUuOTINCgkJbC0wLjA1LDAuMDhjLTEuMjMsMi4zLTIuMDUsNC44MS0yLjQzLDcuNDhjLTAuMTIsMS4wMS0wLjE5LDEuOTItMC4yMiwyLjhjLTAuMSwyLjg0LDAuMDgsNi4wMywwLjU5LDEwLjAzDQoJCWMwLjE1LDEuMTksMC4zOCwyLjM4LDAuNzMsMy43NmwwLjAyLDAuMDhjMi4zNiw2LjUxLDcuNzEsMTEuNjUsMTQuMjksMTMuNzVjMi4yMiwwLjcxLDQuNTIsMS4wNyw2Ljg0LDEuMDdsMzIuNCwwbDEuMzctMC4wMg0KCQlsMC4wNC0xLjM3YzAuMDQtMS4zMywwLjAyLTIuNjksMC00LjAxdi0wLjA2YzAtMC4wNCwwLTAuMDcsMC0wLjExVjk4LjVjLTAuMDEtMC42NC0wLjAyLTEuMjgtMC4wMi0xLjkybC0wLjAyLTMuNzENCgkJYy0wLjA3LTEyLjg4LTAuMTQtMjUuMDQtMC4xOC0zOC4wNWwtMC4wMS0wLjc1bC0wLjAxLTAuMTNjLTAuMTYtMC45OS0wLjI4LTIuNTItMC4yOC0zLjQ0bC0wLjAyLTAuMjINCgkJYy0xLjIzLTcuMTgtNC40Ny0xMS45MS0xMC41MS0xNS4zMWMtMC44NC0wLjQ3LTEuNjQtMC44Ny0yLjQzLTEuMjFjLTAuODUtMC4zNy0xLjcyLTAuNjgtMi41OC0wLjk0DQoJCWMtMC45Mi0wLjI2LTEuODQtMC40Ny0yLjcyLTAuNjVjLTEuMDMtMC4yLTEuOTUtMC4zNS0yLjc4LTAuNDVjLTAuOTctMC4xMi0xLjg2LTAuMjEtMi43Mi0wLjI3Yy0wLjk5LTAuMDctMS44OC0wLjEyLTIuNzMtMC4xNQ0KCQlsLTAuMDcsMGMtMS43OC0wLjExLTMuNjMtMC4xNC01LjQ5LTAuMTRDNTcyLjA5LDMxLjE1LDU3MC4yLDMxLjE4LDU2OC4zNCwzMS4yMiIvPg0KCQ0KCQk8bGluZWFyR3JhZGllbnQgaWQ9IlNWR0lEXzAwMDAwMDEyNDU1MDM1OTk3NjAxMTA4MTkwMDAwMDE3ODY3MTgwNDkzNzk1OTg3NTg2XyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSI0MTQuODY0NSIgeTE9IjI4Ljc4NjYiIHgyPSI3NjguMDIxOSIgeTI9IjE1NC42NDU5Ij4NCgkJPHN0b3AgIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6I0VEMkU3QiIvPg0KCQk8c3RvcCAgb2Zmc2V0PSIxIiBzdHlsZT0ic3RvcC1jb2xvcjojRjA1QTJDIi8+DQoJPC9saW5lYXJHcmFkaWVudD4NCgk8cG9seWdvbiBzdHlsZT0iZmlsbDp1cmwoI1NWR0lEXzAwMDAwMDEyNDU1MDM1OTk3NjAxMTA4MTkwMDAwMDE3ODY3MTgwNDkzNzk1OTg3NTg2Xyk7IiBwb2ludHM9IjQ0NC45OSwzLjEzIDQ0NC45OSwxNi4xNyANCgkJNDY3LjE3LDE2LjE3IDQ2Ny4xNywxMDQuNTggNDgwLjM2LDEwNC41OCA0ODAuMzYsMTYuMTcgNTAzLjI2LDE2LjE3IDUwMy4yNiwzLjEzIAkiLz4NCgkNCgkJPGxpbmVhckdyYWRpZW50IGlkPSJTVkdJRF8wMDAwMDEwNTQyODk3MjIzMDY2ODkwNzk4MDAwMDAwOTE5MDk1MDE2NTMyNjEwMTQzOV8iIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iNDE1LjE1MTciIHkxPSIyNy45ODA2IiB4Mj0iNzY4LjMwOTEiIHkyPSIxNTMuODM5OSI+DQoJCTxzdG9wICBvZmZzZXQ9IjAiIHN0eWxlPSJzdG9wLWNvbG9yOiNFRDJFN0IiLz4NCgkJPHN0b3AgIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6I0YwNUEyQyIvPg0KCTwvbGluZWFyR3JhZGllbnQ+DQoJPHBhdGggc3R5bGU9ImZpbGw6dXJsKCNTVkdJRF8wMDAwMDEwNTQyODk3MjIzMDY2ODkwNzk4MDAwMDAwOTE5MDk1MDE2NTMyNjEwMTQzOV8pOyIgZD0iTTUyMi4zOCwzNC4xNGwtMC41OC0yLjE4aC0xMi40NnY3Mi42Mg0KCQloMTMuMTlWNTQuNDNjMC00LjgzLDIuNjEtOC4yMSw3LjgzLTEwLjE1YzIuMjItMC43Nyw0LjU5LTEuMTYsNy4xLTEuMTZjMi41MSwwLDUuMDcsMC42Myw3LjY4LDEuODhsMy4xOS0xMi42MQ0KCQljLTUuNi0xLjA2LTkuMjgtMS42LTExLjAyLTEuNkM1MzEuNzEsMzAuODEsNTI2LjczLDMxLjkyLDUyMi4zOCwzNC4xNCIvPg0KCQ0KCQk8bGluZWFyR3JhZGllbnQgaWQ9IlNWR0lEXzAwMDAwMDg0NTIyMzk2MTYwNjQxNDI4NDQwMDAwMDA0Mjc4NzQ2ODU0MzcwNjI5ODE4XyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSI0MjkuNzgxOSIgeTE9Ii0xMy4wNzE0IiB4Mj0iNzgyLjkzOTMiIHkyPSIxMTIuNzg3OSI+DQoJCTxzdG9wICBvZmZzZXQ9IjAiIHN0eWxlPSJzdG9wLWNvbG9yOiNFRDJFN0IiLz4NCgkJPHN0b3AgIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6I0YwNUEyQyIvPg0KCTwvbGluZWFyR3JhZGllbnQ+DQoJPHBvbHlnb24gc3R5bGU9ImZpbGw6dXJsKCNTVkdJRF8wMDAwMDA4NDUyMjM5NjE2MDY0MTQyODQ0MDAwMDAwNDI3ODc0Njg1NDM3MDYyOTgxOF8pOyIgcG9pbnRzPSI2NjIuMSwzMS45NyA2NDYuNzMsODMuMjggDQoJCTYzMS4yMywzMS45NyA2MTYuODgsMzEuOTcgNjM5Ljc4LDEwNC41OCA2NTMuNTUsMTA0LjU4IDY3Ni4zLDMxLjk3IAkiLz4NCgkNCgkJPGxpbmVhckdyYWRpZW50IGlkPSJTVkdJRF8wMDAwMDE3MDk4NzU0MTIzMzE0Mzc5MzUxMDAwMDAxMTI1NTc0ODU4ODI5NjU5ODE5NV8iIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iNDM1LjcxOTQiIHkxPSItMjkuNzMxOCIgeDI9Ijc4OC44NzY4IiB5Mj0iOTYuMTI3NSI+DQoJCTxzdG9wICBvZmZzZXQ9IjAiIHN0eWxlPSJzdG9wLWNvbG9yOiNFRDJFN0IiLz4NCgkJPHN0b3AgIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6I0YwNUEyQyIvPg0KCTwvbGluZWFyR3JhZGllbnQ+DQoJPHBhdGggc3R5bGU9ImZpbGw6dXJsKCNTVkdJRF8wMDAwMDE3MDk4NzU0MTIzMzE0Mzc5MzUxMDAwMDAxMTI1NTc0ODU4ODI5NjU5ODE5NV8pOyIgZD0iTTY5OS40LDU1Ljk2YzAtMy41MiwxLjA5LTYuMzcsMy4yNi04LjU0DQoJCWMyLjE4LTIuMTgsNS4wNS0zLjI3LDguNjItMy4yN2MzLjU2LDAsNi41NSwwLjksOC45NiwyLjcxYzIuNDEsMS44MSwzLjYxLDQuNjEsMy42MSw4LjQxdjkuMDNsLTI0LjQ1LDEuMzlWNTUuOTZ6IE02OTMuNjMsMzguMzENCgkJYy00LjY4LDQuMTctNy4wMiwxMC03LjAyLDE3LjVWODQuM2MwLDEzLjUyLDguMDYsMjAuMjgsMjQuMTcsMjAuMjhjNy43OCwwLDE1LjI0LTIuMTcsMjIuMzctNi41M2wtNC43My0xMC43DQoJCWMtNi45NCwzLjcxLTEzLjAxLDUuNTYtMTguMiw1LjU2Yy0yLjg3LDAtNS4zOS0wLjc0LTcuNTctMi4yMmMtMi4xOC0xLjQ4LTMuMjYtNC4wOC0zLjI2LTcuNzh2LTUuNDJsMzcuMjMtMi4wOFY1NS40DQoJCWMwLTcuMzItMi4xNS0xMy4wNC02LjQ2LTE3LjE2Yy00LjMxLTQuMTMtMTAuMy02LjE5LTE3Ljk5LTYuMTlDNzA0LjQ5LDMyLjA2LDY5OC4zMSwzNC4xNCw2OTMuNjMsMzguMzEiLz4NCgkNCgkJPGxpbmVhckdyYWRpZW50IGlkPSJTVkdJRF8wMDAwMDE1MDA4Nzc2MDA0Mzk2MDczODQ5MDAwMDAwMTQ0MDMzNDIwNzQ5MzcyNTg3M18iIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iNDQ1LjY3MDciIHkxPSItNTcuNjU0NiIgeDI9Ijc5OC44MjgxIiB5Mj0iNjguMjA0NyI+DQoJCTxzdG9wICBvZmZzZXQ9IjAiIHN0eWxlPSJzdG9wLWNvbG9yOiNFRDJFN0IiLz4NCgkJPHN0b3AgIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6I0YwNUEyQyIvPg0KCTwvbGluZWFyR3JhZGllbnQ+DQoJDQoJCTxyZWN0IHg9Ijc1MS45NyIgeT0iMy4xMyIgc3R5bGU9ImZpbGw6dXJsKCNTVkdJRF8wMDAwMDE1MDA4Nzc2MDA0Mzk2MDczODQ5MDAwMDAwMTQ0MDMzNDIwNzQ5MzcyNTg3M18pOyIgd2lkdGg9IjEzLjE5IiBoZWlnaHQ9IjEwMS40NSIvPg0KPC9nPg0KPC9zdmc+DQo=" width="150" height="26" alt="Gjirafa Travel admin"></a>
+    <div class="adm-crumb"><p id="crumb-a">Cases</p><small><span id="crumb-b">Cases</span> <span aria-hidden="true">›</span> <b id="crumb-c">This week's cases</b></small></div>
+  </div>
+</header>
+<div class="adm-shell">
+  <aside class="adm-side"><ul class="adm-nav" id="nav" aria-label="Sections"></ul></aside>
+  <main class="adm-main" id="main"></main>
+</div>
+<script src="data.js"></script>
+<script>
+const D = window.DATA, $ = (t, a = {}, ...kids) => { const e = document.createElement(t);
+  for (const [k, v] of Object.entries(a)) k === 'text' ? e.textContent = v : k.startsWith('on') ? e.addEventListener(k.slice(2), v) : k.startsWith('aria-') ? e.setAttribute(k, String(v)) : v !== false && v != null && e.setAttribute(k, v === true ? '' : v);
+  e.append(...kids.flat(9).filter(k => k !== false && k != null)); return e; };
+const nf = n => n.toLocaleString('en'), pct = (a, b) => Math.round(a / b * 100) + '%', dm = s => s.slice(8) + '-' + s.slice(5, 7);
+const DAY = { sun: { one: 'Sunday', many: 'Sundays', of: 6, sq: 'të dielat e fundit', sqOn: 'të dielave' }, sat: { one: 'Saturday', many: 'Saturdays', of: 6, sq: 'të shtunat e fundit', sqOn: 'të shtunave' },
+  wd: { one: 'weekday', many: 'weekdays', of: 30, sq: 'ditët e punës', sqOn: 'në ditë pune' } };
+const STAGE = { ask: 'Riders asked', approve: 'Needs your OK', hidden: 'Hidden', watch: 'Edited, watching' };
+const reason = c => (c.dt === 'wd' ? `Reported on ${c.dates6} different weekdays in the last 6 weeks.` : `Reported on ${c.dates6} of the last 6 ${DAY[c.dt].many}.`)
+  + (c.no + c.yes ? ` ${c.no} of ${c.no + c.yes} answers say it did not come.` : '');
+const key = c => c.trip + '-' + c.dt, answers = JSON.parse(localStorage.getItem('tc-answers') || '{}'), staff = JSON.parse(localStorage.getItem('tc-staff') || '{}');
+// what the logic does now: a staff decision wins, then the operator's answer, then the stage from build.py
+const stageOf = c => { const k = key(c), a = answers[k];
+  return staff[k] || (a === 'no' ? (c.bk ? 'approve' : 'hidden') : a === 'runs' && c.stage !== 'watch' ? 'ask' : c.stage); };
+let tab = location.hash.slice(1) || 'team', rRoute = 'Prizren', rDay = 'sun', rLoop = true, rAll = false, rStaff = false;
+// team tab state: sub-tab, display filters, the open confirm dialog (?confirm=1 opens it for screenshots)
+let tSub = 'need', tRun = 'ask', fDay = 'all', fSold = 'all', fQ = '', confirmC = /[?&]confirm=1/.test(location.search || '') ? 'first' : null;
+
+// small building blocks shared by the tabs
+const cap = s => s[0].toUpperCase() + s.slice(1), RT = Object.fromEntries(D.routes.map(r => [r.trip, r]));
+const SVG = (id, cls = 'ico') => Object.assign($('span', { class: 'ix-i', 'aria-hidden': 'true', style: 'display:inline-flex' }), { innerHTML: `<svg class="${cls}"><use href="#${id}"/></svg>` });
+const head = (h, l) => $('div', { class: 'ix-head' }, $('h1', { class: 'adm-title', text: h }), l ? $('p', { class: 'adm-sub', text: l }) : null);
+const box = (h, ...body) => $('section', { class: 'adm-box' }, h ? $('div', { class: 'adm-box-head' }, $('h2', { style: 'font-size:inherit;font-weight:inherit', text: h })) : null, ...body);
+const table = (heads, rows, cls = '') => $('div', { class: 'adm-table ' + cls }, $('table', {},
+  $('thead', {}, $('tr', {}, heads.map(h => $('th', { text: h })))), $('tbody', {}, rows)));
+const tr = (...cells) => $('tr', {}, cells.map(c => typeof c === 'string' || typeof c === 'number' ? $('td', { class: 'ix-w', text: c }) : $('td', {}, c)));
+const badge = (cls, t) => $('span', { class: 'adm-badge ' + cls, text: t });
+const seg = (items, cur, set, label) => $('div', { class: 'adm-seg', role: 'group', 'aria-label': label }, items.map(([k, l, extra]) =>
+  $('button', { type: 'button', 'aria-pressed': cur === k, onclick: () => { set(k); render(); }, ...(extra || {}) }, l)));
+const sel = (label, val, opts, set) => $('label', {}, label, $('select', { class: 'adm-select', onchange: e => { set(e.target.value); render(); } }, opts.map(([v, l]) => $('option', { value: v, selected: v === val, text: l }))));
+const dur = (a, b) => { if (!b) return ''; let m = (+b.slice(0, 2) * 60 + +b.slice(3)) - (+a.slice(0, 2) * 60 + +a.slice(3)); if (m < 0) m += 1440; return (m >= 60 ? Math.floor(m / 60) + 'h ' : '') + (m % 60 ? m % 60 + 'm' : '').trim(); };
+
+function bars(c) { const m = Math.max(...c.grid, 1);
+  return $('span', { class: 'ix-wk', title: 'Reports per week on this day type, last 12 weeks: ' + c.grid.join(', ') + ` (${c.n12} in all)` },
+    c.grid.map((n, i) => $('i', { class: i >= 6 && 'now', style: `height:${n ? 20 + n / m * 80 : 0}%` }))); }
+
+function answerResult(c, a) { const d = DAY[c.dt], on = c.dt === 'wd' ? 'the timetable' : 'on ' + d.many;
+  return a === 'runs' ? `Marked "operator says it runs" on ${dm(D.asOf)}. The trip stays visible. Riders who open it on the next two ${d.many} are asked "did it come?". ${c.dt === 'wd' ? 'Weekday trips are never hidden.' : `Two more "no" answers hide it${c.bk ? ', after one staff click' : ''}.`} This operator's word alone no longer clears it.`
+    : a === 'no' ? (c.bk ? `Proposed: take trip ${c.trip} (${c.dep}) off ${on}. One staff click, because we sell tickets on it.`
+      : `Taken off ${on} at once. Removing a departure is the safe direction. Riders no longer see it.`)
+    : a === 'time' ? `Proposed: a new departure time for trip ${c.trip}, one staff click. Riders are asked about the new time for 6 weeks.` : ''; }
+const save = () => { localStorage.setItem('tc-answers', JSON.stringify(answers)); localStorage.setItem('tc-staff', JSON.stringify(staff)); render(); };
+const setAnswer = (c, v) => { answers[key(c)] = v; delete staff[key(c)]; save(); };
+const setStaff = (c, v) => { if (v) staff[key(c)] = v; else delete staff[key(c)]; save(); };
+const opText = c => answers[key(c)] ? 'The operator answered. ' + answerResult(c, answers[key(c)]) + '' : '';
+const hideLabel = c => `Hide on ${DAY[c.dt].many}`;
+
+// S15: weekend slots on 13 Mondays, share reported again within 4 weeks, by distinct days reported in 6 weeks [sold, timetable only]
+const REPEAT = { 1: [29, 18], 2: [49, 41], 3: [76, 50], 4: [97, 67] };
+const repeatCell = c => c.dt === 'wd' ? [$('span', { class: 'sub', text: 'not measured on weekdays' })]
+  : [$('b', { class: 'num', style: 'font-weight:600', text: REPEAT[Math.min(c.dates6, 4)][c.bk ? 0 : 1] + '%' }), $('span', { class: 'sub', text: 'over 13 weeks' })];
+// one case per table row; the operator's answer, if any, as a grey row under it.
+// 904px of table at 1280 wide cannot hold nine one-line columns plus two buttons, so the operator and "sold" sit under the route,
+// and the answers under the reported badge.
+// email template for the Travel team to copy and send through Atlas (or call); nothing is sent from here
+let mailOpen = null;
+function mailBox(c) { const d = DAY[c.dt], wd = c.dt === 'wd';
+  const when = wd ? `në ${c.dates6} ditë të ndryshme pune në 6 javët e fundit` : `në ${c.dates6} nga ${d.of} ${d.sq}`;
+  const subj = `Linja ${c.dep} ${c.frm} → ${c.to}: udhëtarët raportojnë se autobusi nuk erdhi`;
+  const body = `Përshëndetje ${c.op},\n\nUdhëtarët në Gjirafa Travel raportuan se autobusi ${c.dep} ${c.frm} → ${c.to} nuk erdhi ${when}.\n\nA qarkullon ende kjo nisje? Ju lutem na konfirmoni orarin, ose na tregoni nëse ka orar të ri ose nuk qarkullon më.` +
+    (wd ? '' : ` Nëse nuk e konfirmoni, nisjen nuk do ta shfaqim ${d.sqOn} derisa ta konfirmoni.`) + `\n\nFaleminderit,\nEkipi i Gjirafa Travel`;
+  return $('div', { class: 'ix-opmsg' }, $('div', { class: 'ix-opmsg-h' }, 'Email template for the operator', $('span', { text: 'copy it, send it through Atlas, or call them' })),
+    $('p', { class: 'ix-to' }, $('b', { text: 'To: ' }), `${c.op}, contact from Travel support's operator list`),
+    $('p', {}, $('b', { text: 'Subject: ' }), subj), $('pre', { class: 'ix-body', text: body }),
+    $('button', { type: 'button', class: 'adm-btn outline sm', 'data-k': 'copymail', onclick: e => { navigator.clipboard?.writeText(`${subj}\n\n${body}`); e.currentTarget.textContent = 'Copied'; }, text: 'Copy email' })); }
+// "Being watched" rows: the next step, from the rules and D only. [bold step, why]
+function nextStep(c, group) { const d = DAY[c.dt], k = key(c);
+  return group === 'auto' ? ['Comes back by itself', 'when a bus device shows it left · Undo if you know it runs']
+    : group === 'watch' ? [c.chg ? `Edited on ${dm(c.chg)}` : 'Edited', 'watched for 4 quiet weeks']
+    : answers[k] === 'runs' ? ['Operator says it runs', `riders are asked on the next two ${d.many}`]
+    : staff[k] === 'ask' ? ['You kept it visible', 'riders keep being asked · email the operator']
+    : c.held ? ['Held: no action', 'as many riders say it came']
+    : c.dt === 'wd' ? ['Email the operator', 'weekdays are never hidden']
+    : c.dates6 === 2 ? [`One more reported ${d.one} → Needs your OK`, `${REPEAT[2][c.bk ? 0 : 1]}% like it are reported again within 4 weeks`]
+    : ['Email the operator', 'riders are asked on the page']; }
+function caseTable(list, kind, act, group) { const full = kind !== 'run';
+  const heads = full ? ['Time', 'Route', 'Reported', 'Chance it repeats', ''] : ['Time', 'Route', 'Evidence', 'Next', ''];
+  // most urgent first: held cases last, then most reported days, then most "no" answers
+  if (!full) list = [...list].sort((a, b) => !!a.held - !!b.held || b.dates6 - a.dates6 || b.no - a.no);
+  if (!list.length) return $('div', { class: 'adm-table' }, $('p', { class: 'ix-empty', text: kind === 'need' ? 'Nothing to approve.' : kind === 'hidden' ? 'None yet. Approved trips land here.' : 'Nothing in this group.' }));
+  return table(heads, list.map(c => { const d = DAY[c.dt];
+    const nx = full ? null : nextStep(c, group);
+    return [$('tr', { 'data-key': key(c) },
+      $('td', { class: 'num' }, $('time', { text: c.dep })),
+      $('td', { title: 'trip ' + c.trip }, `${c.frm} → ${c.to}`, $('span', { class: 'sub' }, c.op, ' · ', $('span', { class: c.bk ? 'ix-sold' : '', text: c.bk ? 'we sell it' : 'timetable only' }))),
+      $('td', {}, badge('orange', `${c.dates6} of ${d.of} ${d.many}`), full ? null : [' ', bars(c)], $('span', { class: 'sub num' }, c.no + c.yes ? `${c.no} of ${c.no + c.yes} ${full ? '' : 'riders '}say no` : 'no answers yet', full ? [' ', bars(c)] : null)),
+      full ? $('td', { title: 'Share of slots with this much evidence that riders reported again within 4 weeks.' }, ...repeatCell(c)) : null,
+      full ? null : $('td', { class: 'ix-next' }, $('b', { text: nx[0] }), $('span', { class: 'sub', text: nx[1] })),
+      $('td', {}, $('div', { class: 'adm-row-actions' }, act ? act(c) : null, $('button', { type: 'button', class: 'adm-btn ghost sm', 'data-k': 'mail', 'aria-expanded': mailOpen === key(c), onclick: () => { mailOpen = mailOpen === key(c) ? null : key(c); render(); }, text: mailOpen === key(c) ? 'Close email' : 'Email operator' })))),
+      mailOpen === key(c) ? $('tr', {}, $('td', { colspan: heads.length }, mailBox(c))) : null,
+      answers[key(c)] ? $('tr', {}, $('td', { class: 'ix-res', colspan: heads.length, 'data-result': true, text: opText(c) })) : null]; }), 'ix-team');
+}
+
+function team() {
+  const all = D.cases, by = Object.groupBy(all, stageOf), need = by.approve || [], ask = by.ask || [], watch = by.watch || [];
+  const hid = by.hidden || [], mine = hid.filter(c => c.stage !== 'hidden'), auto = hid.filter(c => c.stage === 'hidden');
+  const nOps = new Set(all.map(c => c.op)).size, sellers = new Set(all.filter(c => c.bk).map(c => c.op)).size;
+  if (confirmC === 'first') confirmC = need[0] || null;
+  const q = fQ.trim().toLowerCase(), shown = l => l.filter(c => (fDay === 'all' || c.dt === fDay) && (fSold === 'all' || (fSold === 'bk') === !!c.bk)
+    && (!q || `${c.op} ${c.frm} ${c.to} ${c.frm} → ${c.to}`.toLowerCase().includes(q)));
+  const undo = c => $('button', { type: 'button', class: 'adm-btn outline sm', onclick: () => setStaff(c, staff[key(c)] === 'hidden' ? '' : 'ask'), text: 'Undo' });
+  const near = ask.filter(c => c.dt !== 'wd' && c.dates6 === 2 && !c.held).length, wds = ask.filter(c => c.dt === 'wd').length;
+  // each group: label, list, [what it is, what the logic does, what you do], row action
+  const runs = { ask: ['Riders asked, operator to contact', ask, [`Reported on a few days. Not enough to hide. ${near} are one reported day away from Needs your OK. ${wds} are weekday trips.`,
+      'Riders who open the departure are asked "did it come?". Weekday trips are never hidden, so they stay here.', 'Email or call the operator, top of the list first. Use Email operator for the ready template.']],
+    auto: ['Hidden automatically', auto, ['Not sold, and reported on 4 or more of the last 6 such days.', 'Riders no longer see it on that day. It comes back by itself when a bus device shows it left.', 'Nothing needed. Undo if you know it runs. Email the operator to confirm.'], undo],
+    watch: ['Edited, being watched', watch, ['Staff edited the timetable for these trips in the last 3 weeks.', 'Reports before and after the edit are compared. The case closes after 4 quiet weeks.', 'Nothing needed. If reports keep coming after the edit, email the operator.']] };
+  const subs = [['need', `Needs your OK (${need.length})`], ['hidden', `Hidden from riders (${mine.length})`], ['run', `Being watched (${ask.length + auto.length + watch.length})`]];
+  const run = runs[tRun];
+  const body = tSub === 'need' ? caseTable(shown(need), 'need', c => [
+      $('button', { type: 'button', class: 'adm-btn primary sm', onclick: () => { confirmC = c; render(); }, text: hideLabel(c) }),
+      $('button', { type: 'button', class: 'adm-btn ghost sm', onclick: () => setStaff(c, 'ask'), text: 'Not now' })])
+    : tSub === 'hidden' ? caseTable(shown(mine), 'hidden', undo)
+    : [$('div', { class: 'adm-filter' }, seg(Object.entries(runs).map(([k, [l, li]]) => [k, [l, $('small', { class: 'num', style: 'margin-left:6px', text: String(li.length) })], { 'data-group': k }]), tRun, k => tRun = k, 'Group')),
+      $('div', { class: 'ix-lead' }, ['What this is', 'What happens by itself', 'What you do'].map((h, i) => $('div', {}, $('b', { text: h }), run[2][i]))),
+      caseTable(shown(run[1]), 'run', run[3], tRun)];
+  const close = () => { confirmC = null; render(); };
+  const c = confirmC && typeof confirmC === 'object' ? confirmC : null;
+  return [
+    head('This week\'s cases', 'A case is one trip on one kind of day that riders keep reporting. The logic acts on its own. You approve or dismiss what it recommends.'),
+    $('div', { class: 'adm-stats ix-4' },
+      $('div', { class: 'adm-stat ix-c on' }, $('b', { text: nf(need.length) }), $('span', { text: 'need your OK' })),
+      $('div', { class: 'adm-stat ix-c' }, $('b', { text: nf(all.length - need.length - mine.length) }), $('span', { text: 'being watched: riders asked, edits checked' })),
+      $('div', { class: 'adm-stat ix-c' }, $('b', { text: nf(hid.length) }), $('span', { text: 'hidden from riders' })),
+      $('div', { class: 'adm-stat ix-c' }, $('b', { text: nf(nOps) }), $('span', { text: 'operators to contact' }))),
+    $('div', { class: 'adm-tabs', role: 'tablist', 'aria-label': 'Cases' }, subs.map(([k, l]) => $('button', { type: 'button', role: 'tab', 'aria-selected': tSub === k, class: tSub === k ? 'on' : false, 'data-sub': k, onclick: () => { tSub = k; render(); }, text: l }))),
+    $('div', { class: 'adm-filter ix-team-f' },
+      sel('Day', fDay, [['all', 'All'], ['sat', 'Saturdays'], ['sun', 'Sundays'], ['wd', 'Weekdays']], v => fDay = v),
+      sel('Sold', fSold, [['all', 'All'], ['bk', 'we sell it'], ['tt', 'timetable only']], v => fSold = v),
+      $('input', { id: 'q', class: 'adm-input', type: 'search', placeholder: 'Search operator or route', 'aria-label': 'Search operator or route', value: fQ, style: 'width:240px',
+        oninput: e => { fQ = e.target.value; render(); } })),
+    body,
+    $('p', { class: 'adm-note', text: `${nOps} operators to contact, with a ready email template, instead of 761 on the whole site. ${sellers} of them have a case on a trip we sell. A case opens when a trip is reported on 2 or more different Saturdays or Sundays, or 3 or more different weekdays, in the last 6 weeks. Cases as of Monday ${dm(D.asOf)}.` }),
+    c ? $('div', { class: 'adm-modal', 'data-confirm': true, onkeydown: e => e.key === 'Escape' && close() },
+      $('div', { class: 'adm-modal-backdrop', onclick: close }),
+      $('div', { class: 'adm-modal-box', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'cf-t' },
+        $('button', { type: 'button', class: 'adm-modal-x', 'aria-label': 'Close', onclick: close }, SVG('a-x', 'ico')),
+        $('h2', { id: 'cf-t', text: hideLabel(c) }),
+        $('p', { text: `Riders stop seeing the ${c.dep} ${c.op} bus on ${DAY[c.dt].many}.${c.bk ? ` This also stops ticket sales for this departure on ${DAY[c.dt].many}.` : ''} It comes back when it is shown to run. You can undo this.` }),
+        $('div', { class: 'adm-modal-foot' },
+          $('button', { type: 'button', class: 'adm-btn ghost', onclick: close, text: 'Cancel' }),
+          $('button', { type: 'button', class: 'adm-btn primary', 'data-ok': true, onclick: () => { confirmC = null; setStaff(c, 'hidden'); }, text: 'Hide' })))) : null];
+}
+
+// the production trip card (design-export/trip-card.html), at 390px
+function tripCard(t, { attrs = {}, cls = '', price, foot } = {}) {
+  const arr = t.arr || (RT[t.trip] && RT[t.trip].arr), d = dur(t.dep, arr), ico = (id, c = '') => Object.assign($('span', { class: c, style: 'display:inline-flex', 'aria-hidden': 'true' }), { innerHTML: `<svg viewBox="0 0 18 18"><use href="#${id}"/></svg>` });
+  return $('div', { class: 'ix-trip ' + cls, ...attrs },
+    $('div', { class: 'ix-fade ix-c-top', title: t.op }, ico('a-bus'), $('span', { class: 'ix-op', text: t.op }), price ? $('span', { class: 'ix-price', text: price }) : null),
+    $('div', { class: 'ix-fade ix-c-times' },
+      $('p', { text: t.dep }),
+      $('div', { class: 'ix-c-line' }, ico('s-ring', 'ring'), $('div', { class: 'ix-c-rail' }, d ? $('i', { text: d }) : null, $('span', { text: 'Direct' })), ico('s-pin')),
+      $('p', { text: arr || '' })),
+    $('div', { class: 'ix-fade ix-c-towns' },
+      $('div', {}, $('b', { text: t.frm }), $('small', { text: 'Bus station' })),
+      $('div', {}, $('b', { text: t.to }), $('small', { text: 'Bus station' }))),
+    foot ? $('div', { class: 'ix-foot' }, $('span', { class: 'ix-dash', 'aria-hidden': 'true' }), foot) : null);
+}
+const frame = (title, cls, ...kids) => $('div', { class: 'ix-frame' + (cls ? ' ' + cls : '') }, $('div', { class: 'ix-frame-t', text: title }), $('div', { class: 'ix-screen' }, ...kids));
+
+function rider() {
+  const cs = Object.fromEntries(D.cases.filter(c => c.dt === rDay).map(c => [c.trip, c]));
+  const trips = D.routes.filter(r => r.frm === rRoute), d = DAY[rDay];
+  const st = t => rLoop && cs[t.trip] ? stageOf(cs[t.trip]) : '';
+  const hidden = trips.filter(t => st(t) === 'hidden'), listed = trips.filter(t => rStaff || st(t) !== 'hidden');
+  const card = t => { const s = st(t), why = rStaff && s;
+    return tripCard(t, { cls: (s === 'hidden' ? 'ix-dim' : '') + (s === 'ask' || why ? '' : ' plain'), price: t.bk ? 'book online' : 'pay on the bus',
+      attrs: { 'data-trip': t.trip, 'data-focus': rStaff ? s === 'hidden' : s === 'ask' },
+      foot: [why ? $('div', { class: 'ix-why', style: 'margin-bottom:12px' }, badge(s === 'hidden' ? 'red' : 'blue', s === 'hidden' ? 'hidden' : STAGE[s]), $('span', { text: reason(cs[t.trip]) })) : null,
+        s === 'ask' ? prompt() : $('div', { class: 'ix-row', style: t.bk ? 'justify-content:flex-end' : '' }, $('button', { type: 'button', class: 'ix-pill' + (t.bk ? ' buy' : ''), text: t.bk ? 'Buy ticket' : 'View details' }))] }); };
+  return [
+    head('Rider page preview', 'What riders see on travel.gjirafa.com. No warnings, and a departure that riders keep reporting is not listed on that kind of day until it is fixed.'),
+    $('div', { class: 'adm-filter' },
+      sel('Route', rRoute, ['Prizren', 'Pejë'].map(r => [r, r + ' → Prishtinë']), v => rRoute = v),
+      sel('Day', rDay, [['wd', 'Weekday'], ['sat', 'Saturday'], ['sun', 'Sunday']], v => rDay = v),
+      seg([[true, 'With Trip Check'], [false, 'Page as it is today']], rLoop, v => rLoop = v, 'Page'),
+      $('button', { type: 'button', class: 'ix-toggle', 'aria-pressed': rStaff, onclick: () => { rStaff = !rStaff; render(); } }, $('span', { class: 'sw', 'aria-hidden': 'true' }), 'Staff view (riders never see this)')),
+    $('div', { class: 'ix-cols' },
+      frame('travel.gjirafa.com, phone width', rAll ? '' : 'ix-short',
+        $('p', { class: 'ix-ttl' }, $('b', { text: `${rRoute} → Prishtinë` }), ` · ${d.one} · ${trips.length - hidden.length} departures`),
+        listed.map(card),
+        $('button', { type: 'button', class: 'ix-more', onclick: () => { rAll = !rAll; render(); }, text: rAll ? 'Show fewer' : `Show all ${listed.length} departures` })),
+      $('div', { class: 'ix-stack' },
+        box('What changed on this page',
+          $('div', {},
+            $('div', { class: 'adm-stat flat' }, $('b', { text: trips.length }), $('span', { text: 'departures in the timetable' })),
+            $('div', { class: 'adm-stat flat' }, $('b', { text: trips.filter(t => st(t) === 'ask').length }), $('span', { text: 'with the question after its time' })),
+            $('div', { class: 'adm-stat flat' }, $('b', { text: hidden.length }), $('span', { text: 'not shown' }))),
+          $('p', { class: 'ix-cap', text: 'The live site lists fewer departures on Sundays. That setting is not in the warehouse, so every trip is listed here.' })),
+        box('The question after the departure time',
+          $('p', { class: 'ix-p', text: 'A rider who looked at a departure under review is asked one question after its time. Nobody sees other riders\' answers.' }),
+          $('p', { class: 'ix-cap', text: 'Today the site asks about 4,900 people a week and 5% answer. It remembers the departure for 23,000.' }))))];
+}
+// the site's own "was this trip correct?" footer (TRAVEL-DESIGN 5.17.1), worded as the question
+function prompt() { const box = $('div', { class: 'ix-q', role: 'status', 'aria-live': 'polite' });
+  const why = () => box.replaceChildren($('p', { text: 'What happened?' }), $('div', { class: 'ix-th' },
+    ['No bus at all', 'Came 15+ minutes late', 'Left early', 'Left from another stop', 'It was full'].map(l =>
+      $('button', { type: 'button', class: 'ix-pill', onclick: () => box.replaceChildren($('p', { text: 'Thanks for telling us.' })), text: l }))));
+  box.replaceChildren($('p', { text: 'Did this bus come?' }), $('div', { class: 'ix-th' },
+    $('button', { type: 'button', class: 'ix-pill', onclick: () => box.replaceChildren($('p', { text: 'Thanks. A "yes" counts as much as a "no".' })), text: 'Yes' }),
+    $('button', { type: 'button', class: 'ix-pill', onclick: why, text: 'No' })));
+  return box; }
+
+let oOp = D.cases[0].op, oCase = '';
+function operator() {
+  const ops = [...new Set(D.cases.map(c => c.op))].sort((a, b) => a.localeCompare(b)), list = D.cases.filter(c => c.op === oOp);
+  const shown = list.filter(c => !oCase || key(c) === oCase), LOGO = document.querySelector?.('.adm-logo img')?.src;
+  return [
+    head('Operator link', 'One link in an automatic message when a case opens. Three answers per departure, no login. No answer is fine.'),
+    $('div', { class: 'adm-filter' },
+      sel('Operator', oOp, ops.map(o => [o, o]), v => { oOp = v; oCase = ''; }),
+      list.length > 1 ? seg([['', `All ${list.length}`], ...list.map(c => [key(c), `${c.dep} ${cap(DAY[c.dt].many)}`])], oCase, k => oCase = k, 'Case') : null),
+    $('div', { class: 'ix-cols' },
+      frame('What the operator opens (Albanian)', '',
+        LOGO ? $('img', { class: 'ix-oplogo', src: LOGO, alt: 'Gjirafa Travel' }) : null,
+        $('p', { class: 'ix-sm', style: 'margin-bottom:16px', text: 'Udhëtarët raportuan se këto nisje nuk erdhën. Na tregoni si është:' }),
+        shown.map(c => { const a = answers[key(c)];
+          return tripCard(c, { foot: [
+            $('p', { class: 'ix-xs', text: c.dt === 'wd' ? `Raportuar në ${c.dates6} ditë pune, 6 javët e fundit` : `Raportuar në ${c.dates6} nga 6 ${DAY[c.dt].sq}` }),
+            $('div', { class: 'ix-ans' }, [['runs', 'Qarkullon'], ['no', c.dt === 'wd' ? 'Nuk qarkullon më' : 'Nuk qarkullon ' + DAY[c.dt].sqOn], ['time', 'Orar tjetër']]
+              .map(([v, l], i) => $('button', { type: 'button', class: i ? '' : 'p', 'data-answer': v, 'aria-pressed': a === v, onclick: () => setAnswer(c, a === v ? '' : v) }, a === v ? SVG('a-check', '') : null, l))),
+            a ? $('div', { class: 'ix-res2', 'data-result': true, text: answerResult(c, a) }) : null] }); }),
+        $('p', { class: 'ix-xs', text: 'Nuk keni nevojë të përgjigjeni: udhëtarët e kontrollojnë nisjen gjithsesi.' })),
+      $('div', { class: 'ix-stack' },
+        box('What each answer does',
+          table(['Answer', 'What happens', 'Who clicks'], [
+            tr('No answer', 'Riders keep being asked. A weekend trip reported on 3 of the last 6 such days is proposed for hiding on that day. At 4 it is hidden by itself if we do not sell it.', 'Riders, then one staff click'),
+            tr('It runs', 'The trip stays visible. Riders who open it on the next two such days are asked "did it come?". Two more "no" answers hide it. The operator\'s word alone no longer clears a case.', 'Riders'),
+            tr('It does not run', 'Hidden on that day. At once on trips we do not sell, after one staff click on trips we sell. This is the safe direction.', 'Staff, on trips we sell'),
+            tr('Another time', 'A new time is proposed for one staff click. Riders are asked about the new time for 6 weeks.', 'Staff, then riders')]),
+          $('p', { class: 'ix-cap', text: 'Riders check every answer, so nothing depends on the operator answering or telling the truth. We do not rely on operators editing: the change log shows no sign that they edit their own timetables, and 86% of Kosovo trips have had no staff edit since 17-09-2026.' })),
+        $('div', { class: 'adm-info' }, SVG('a-info', 'ico'), $('span', {}, $('b', { text: 'No answer is fine: ' }), 'silence never blocks anything. The case moves by itself.')),
+        box('Whom the message reaches first (measured)',
+          table(['Finding', 'Measured'], [
+            tr('An operator\'s report rate is stable', 'Correlation 0.91 between May to August and September to December, 249 operators. The 20 highest (7% of trips) took 32% of later reports.'),
+            tr('One case points to the operator\'s other trips', 'Their other weekend trips were reported at 15.5% in the next 6 weeks, against 6.6% for other operators on the same 78 routes. The live page should list all of an operator\'s weekend departures. This one lists only the reported ones.')])))),
+    $('p', { class: 'adm-note', text: 'The Albanian wording needs a native read. Report counts are per trip, not per viewer.' })];
+}
+
+function proof() {
+  const all = D.cases, W = D.weekly, P = D.proof, tot = W.reduce((s, w) => s + w.reports, 0), on = W.reduce((s, w) => s + w.onCases, 0), avg = W.reduce((s, w) => s + w.cases, 0) / W.length;
+  const max = Math.max(...W.map(w => w.onCases / w.reports)), chance = avg / D.cells, A = P.answers, top = Math.ceil(max * 10) / 10;
+  const hb = (l, v, m, txt, g) => $('div', { class: 'hb' }, $('span', { text: l }), $('div', { class: 'hb-track' }, $('div', { class: 'hb-bar' + (g ? ' g' : ''), style: `width:${v / m * 100}%` }), $('b', { text: txt })));
+  const nAns = A.case[0] + A.case[1] + A.other[0] + A.other[1];
+  const kind = (k, t) => badge({ measured: 'green', estimated: 'orange', assumed: 'gray' }[k], t || k);
+  return [
+    head('Proof', 'We replayed the rule every Monday for 16 weeks on 28 weeks of real reports, using only what was known that Monday, and checked it against the reports that came after.'),
+    $('div', { class: 'ix-grid2', style: 'margin-bottom:20px' },
+      $('div', { class: 'adm-stat' }, $('span', { text: 'Rider reports since May' }),
+        $('b', { class: 'ix-big', text: '14,802' }),
+        $('p', { class: 'ix-p', text: 'The team does act on some, but nothing tracks it, and nothing says which riders to trust. This is the baseline.' }),
+        $('p', { class: 'ix-mut', style: 'margin-top:8px', text: 'Baseline: 211 Kosovo reports a week.' })),
+      box('The number to move',
+        $('p', { class: 'ix-mut', text: 'Share of "did your bus come?" answers that say no.' }),
+        P.answers.byDay.map(([l, n, y], i) => hb(l, n / (n + y), 1, pct(n, n + y), i === 0)),
+        $('p', { class: 'ix-p', style: 'margin-top:12px', text: 'The target after go-live is Saturday and Sunday down toward the weekday level.' }),
+        $('p', { class: 'ix-cap', text: `${nf(nAns)} answers, 26-10 to 06-12-2026, from site tracking, all routes, one per person and departure. About 5% of riders asked give an answer, so compare days, not levels.` }))),
+    $('div', { class: 'adm-stats' },
+      $('div', { class: 'adm-stat' }, $('b', { text: pct(on, tot) }), $('span', { text: 'of each week\'s reports land on a case that was already open' }), $('span', { class: 'sub', text: `${nf(on)} of ${nf(tot)}` })),
+      $('div', { class: 'adm-stat' }, $('b', { text: Math.round(on / tot / chance) + '×' }), $('span', { text: 'better than chance' }), $('span', { class: 'sub', text: `The cases are ${(chance * 100).toFixed(1)}% of Kosovo trip and day-type slots (${Math.round(avg)} a week).` })),
+      $('div', { class: 'adm-stat' }, $('b', { text: '−88%' }), $('span', { text: 'reports after a staff edit' }), $('span', { class: 'sub', text: `${P.fix.before} → ${P.fix.after} on ${P.fix.trips} edited trips. Untouched trips fell ${Math.round((1 - P.fix.ctrlRatio) * 100)}% by themselves.` }))),
+    $('div', { class: 'ix-stack' },
+    box('Share of each week\'s reports that fell on an open case',
+      $('div', { class: 'vbars' },
+        Array.from({ length: Math.round(top * 10) }, (_, i) => $('div', { class: 'gl', style: `bottom:${(i + 1) / 10 / top * 100}%` }, $('span', { text: (i + 1) * 10 + '%' }))),
+        W.map(w => $('div', { class: 'vb', style: `height:${w.onCases / w.reports / top * 100}%`, title: `Week of ${dm(w.M)}: ${w.onCases} of ${w.reports} reports, ${w.cases} open cases` }, $('span', { text: pct(w.onCases, w.reports) })))),
+      $('div', { class: 'xl' }, W.map(w => $('span', { text: dm(w.M) }))),
+      $('p', { class: 'ix-cap', text: `One bar per week: the share of Kosovo domestic trip reports that fell on a case already open that Monday, weeks starting 17-08 to 30-11-2026. By chance it would be ${(chance * 100).toFixed(1)}% every week. Source: dw_travel.user_feedback_daily, trip_timetable_updates, lines.` })),
+    $('div', { class: 'ix-grid2' },
+      box('Does fixing a trip stop the reports?',
+        $('p', { class: 'ix-mut', text: 'Reports in the 28 days after, for every 100 in the 28 days before.' }),
+        hb(`${P.fix.trips} trips staff edited`, P.fix.after / P.fix.before, 1, Math.round(P.fix.after / P.fix.before * 100)),
+        hb(`${P.fix.ctrlTrips} untouched trips, same dates`, P.fix.ctrlRatio, 1, Math.round(P.fix.ctrlRatio * 100), true),
+        $('p', { class: 'ix-cap', text: 'Edited trips against untouched trips on the same dates, from the same warehouse tables. Reports fade on their own, so the honest effect of an edit is about 73%, not 88%. Limits: 44 trips edited on 5 dates, chosen by staff, and the log does not say what was changed.' })),
+      box('Answers on the cases against the rest',
+        $('p', { class: 'ix-mut', text: 'Share of "did your bus come?" answers that say no.' }),
+        hb('The 91 cases', A.case[0] / (A.case[0] + A.case[1]), 1, pct(A.case[0], A.case[0] + A.case[1])), hb('Everything else', A.other[0] / (A.other[0] + A.other[1]), 1, pct(A.other[0], A.other[0] + A.other[1]), true),
+        $('p', { class: 'ix-cap', text: `Same ${nf(nAns)} answers from site tracking. The cases were chosen on reports from these same weeks, so their ${pct(A.case[0], A.case[0] + A.case[1])} is partly built in. ${A.held} cases where "yes" answers match or beat "no" are held at step 1.` }))),
+    box('How much to trust a report',
+      table(['Evidence', 'Reported again within 4 weeks', 'What Trip Check does', 'False alarms a week'], [
+        tr('Reported on 1 day (any number of reports that day)', '19% (662 of 3,539)', 'Wait, ask the next riders', '254 if we acted'),
+        tr('2 different days', '43% (246 of 578)', 'Message the operator', '32'),
+        tr('3 different days', '56% (91 of 164)', 'Needs your OK to hide', '7 (for 3 or more days)'),
+        tr('4 or more days', '79% (62 of 79)', 'Hide, staff can undo', '1.3'),
+        tr('3 or more days and we sell it', '85% (57 of 67)', 'Act today', '0.8')], 'dense'),
+      ['Different days are the signal, not the number of reports: 2 reports on one day repeat 19% of the time, 1 report on each of 2 days 43%.',
+        'The reason chosen moves the rate by about 4 points; how recent the report is does not move it.',
+        'Limits: "reported again" is not proof the bus did not run, and the warehouse has no reporter id, so one person reporting twice looks like two. A bus device is the only ground truth.'].map(t => $('p', { class: 'ix-p', style: 'margin-top:8px', text: t })),
+      $('p', { class: 'ix-cap', text: 'Weekend slots on 13 Mondays, 17-08 to 09-11-2026 (S15).' })),
+    box('Does the hide step pick the right trips?',
+      $('p', { class: 'ix-mut', text: 'Share of weekend trips reported again within the next 4 weeks.' }),
+      $('div', { class: 'hbw' }, [['Reported on 4 or more of 6 days', .785, '78.5%'], ['Reported on 3 or more of 6 days', .63, '63%'], ['Exactly 2 of 6', .43, '43%', 1], ['1 of 6', .19, '19%', 1]].map(([l, v, t, g]) => hb(l, v, 1, t, g))),
+      $('p', { class: 'ix-cap', text: 'The hide rule replayed on 13 Mondays, 17-08 to 09-11-2026, Kosovo weekend trips: 62 of 79, 153 of 243, 246 of 578, 662 of 3,539. Trips we sell: 85% and 97%. Trips we do not sell: 55% and 67%, so about 1 in 3 automatic hidings gets no new report. Few riders answer, so that is not proof the bus ran. Source: research/S12, run twice by separate sessions with the same result.' })),
+    box('What each step would have done on past weeks',
+      table(['Step', 'Measured on history', 'What we cannot know before going live'], [
+        tr('1. Ask the operator', `${Math.round(avg)} open cases in an average week; 91 at 52 operators today. 54% of cases opened in the first 20 weeks were reported again in the last 8.`, 'How many operators answer. Nobody has been asked yet.'),
+        tr('2. Riders asked "did it come?"', `Up to ${pct(on, tot)} of reports came from riders on a trip that was already a case, so they could have been asked first.`, 'How many riders answer when asked after the departure time.'),
+        tr('3a. Hide that day', '59 trip and day-type slots in 13 weeks reached 3 of 6 (243 counted week by week). 63% were reported again within 4 weeks. They carried 10.4% of the next week\'s weekend reports (107 of 1,025).', 'Whether being hidden makes the operator answer the link. That is the point of the step, and it is small by design.'),
+        tr('3b. One staff click on trips we sell', all.filter(c => c.stage === 'approve' && c.bk).length + ' cases today. On trips we sell, 93% of tickets on reported days were not refunded, so these are never hidden without a staff click.', 'What "did not come" means there: late, another stop, or full.')])),
+    box('Money',
+      table(['Figure', 'Value', 'Kind'], [
+        tr('Direct loss from wrong times today (refunds on reported trips, sales on flagged trip and day-type slots)', 'under €100 a month', kind('measured')),
+        tr('Sales on the six sold trips proposed for hiding, on those days', 'about €29 a month (11 orders, €188 in 28 weeks)', kind('measured')),
+        tr('Device trial on the 5 most-reported operators', 'at least 22 buses, €946 to €1,122 once for boxes; SIMs and fitting not priced', kind('estimated')),
+        tr('Checking work avoided: 91 aimed cases instead of a pass over 4,341 Kosovo trips', 'about €1K a month', [kind('estimated'), $('div', { class: 'adm-note', style: 'margin-top:4px;white-space:normal', text: '10 minutes a check, 2 passes a year and €8 an hour are assumptions' })]),
+        tr('Selling tickets on Kosovo routes (brief 9), which needs riders to trust the times', '€0.5K to 7K margin a month', kind('assumed'))]),
+      $('p', { class: 'ix-cap', text: 'No euro loss is measurable today, so we claim no gain. The first measured effect comes from a four-week holdout: half of the weekend cases acted on, half left alone.' }))),
+    $('p', { class: 'adm-note', text: `Saturday is the worst day, with ${P.perDay.map(([l, v]) => l + ' ' + Math.round(v)).join(', ')} Kosovo reports a day. Per 100 listed departures Sunday looks worst (${P.rates.map(r => r[1]).join(' / ')}), but the site already lists far fewer buses on Sunday.` })];
+}
+
+const CHANGES = [["Travel page (what riders see)", [["Proof next to every departure: Live, Has not left, Seen by riders, Did not come, No information. The bus device comes first; riders' answers and a rider's phone are shown as the fallback, under \"No signal from the bus\"", "Today every time looks equally certain. On the 91 open cases 84% of rider answers say the bus did not come, elsewhere 53%.", "M", "Working", "Live › Rider"], ["\"I am taking this bus\" tap, then one question at the timetable minute, only when no bus device is sending", "Asking everyone gets few answers: 2.0% (9 of 448) and 4.8% (40 of 826) on 06-12 (S9). Asking the people who said they are going reaches those standing at the stop. Transit app reports more than 3 in 4 answer when asked at the stop.", "M", "Working", "Live › Rider"], ["\"Not here yet\" counts as late, not as missing; ask once more after 15 minutes", "In 4 weeks of real answers \"no\" is 60 to 68% in the first 30 minutes and 22% after 6 hours. An early \"no\" often means late.", "S", "Working", "Live › Rider"], ["Show the answers from earlier stops at the later stops", "One rider at Prizren saves everyone at Suharekë, Shtime and Lipjan from guessing.", "S", "Working", "Live › Rider"], ["Wait anywhere on the route, not only at a listed stop (Prishtina Mall)", "Riders wait where it suits them. The time at the Mall is worked out from the road between Lipjan and Prishtinë, and an answer there counts like one at Lipjan. The Mall's position is typed in by hand.", "S", "Working", "Live › Rider"], ["\"See it on the map\": the bus and where the rider waits", "Shows where the position comes from: the bus device, a rider on board, or \"No live position. Timetable only.\"", "S", "Working", "Live › Rider"], ["Arrival times that use the traffic measured by the bus ahead", "No provider publishes live traffic for Kosovo (S10). A tracked bus that just drove a section has measured it, for free; the measurement is used for 45 minutes. One study found a single bus unreliable on its own, so the product should blend it with typical times (S10).", "M", "Working (provider values simulated)", "Live › Rider, Live › Road"], ["Road page like Waze: heavy traffic, accident, the bus took another road, the bus passed without stopping", "Riders see what the timetable cannot. A report counts once a second person agrees, and ends after 30 minutes without a \"Still there\" or at once after two \"Not anymore\".", "M", "Working (riders simulated)", "Live › Road"], ["A rider's phone as the bus position when the bus device is silent", "Only after \"I am on it\", only for that trip, only after \"Share until I get off\". It stops by itself at the last stop, a bus device takes over when it sends, and points off the route are ignored.", "M", "Working (rider simulated)", "Live › Rider, Live › Board"], ["\"Is this time still right?\" for a rider on board a trip nobody has checked for over a year, only when no device is sending", "3,285 of 4,341 Kosovo trips have not been touched for over 12 months; the median is 691 days (warehouse, 13-12). With a bus device the time confirms itself. Tested: within the same route, old times are reported 1.10 times as often as expected, so this is a cheap extra and not a way to find wrong times (S12).", "S", "Working", "Live › Rider (13:00 Arbëria Turist)"], ["No report history and no warning notes for riders. A weekend trip reported on 3 of the last 6 such days is hidden on that day after one staff click, by itself at 4 when we do not sell it, and comes back by itself the first day a bus device shows it ran", "Today 14 weekend cases have 3 or more of 6 days (8 we do not sell, 6 we sell). Replayed on 13 past Mondays: 63% of such trips were reported again within 4 weeks (153 of 243), 78.5% at 4 or more, against 43% at exactly 2. Trips we sell 85%, trips we do not sell 55% (S12). Hiding the six sold ones puts about €29 a month of sales at risk (11 orders in 28 weeks).", "S", "Working", "Cases › Rider, Live › Board"], ["Ask ticket buyers after the journey: \"did your bus come?\"", "Verified riders, but rare in Kosovo: 5.3% of trips can be booked, and in 13 weeks only 94 departures had two or more separate orders (none had 20 passengers) (S9). On international routes it works: 1,334 departures had 5 or more passengers.", "M", "Not built", ""]]], ["Travel admin (the team)", [["Weekly case list: one trip on one kind of day that riders keep reporting. The logic acts by itself; staff only approve or dismiss what it recommends", "91 cases at 52 operators instead of 4,341 trips. 0.9% of trip and day-type slots caught 17% of the next week's reports. This week: 10 need an OK, 66 run by themselves with riders asked, 1 is hidden by itself, 14 were edited and are watched (build.py).", "M", "Working", "Cases › Team"], ["\"Needs your OK\": each item has one recommended action and its reason, Approve or \"Not now\". Nobody is told to call an operator", "Replaces a weekly list of people to call. Items: stop showing a trip on Sundays, change a time after 4 measured Sundays, no GPS from a bus with riders on board, bus device and riders disagree.", "M", "Working; approving changes only this build's timetable", "Live › Board, Cases › Team"], ["\"Done automatically today\": what the logic did without anyone", "Riders asked, operators messaged, times confirmed by GPS, late runs measured, trips hidden and brought back, traffic measured. Staff can check it without acting on it.", "S", "Working", "Live › Board"], ["Live board: today's departures with the best proof for each", "Nobody on the team can see today whether a bus ran.", "M", "Working", "Live › Board"], ["Daily record per departure: ran or not, real time at each stop, source", "Turns one-off proof into a history. A new time is proposed after 4 runs of the same kind of day. Here the three earlier Sundays of the 13:45 Halimaj Reisen are simulated.", "M", "Working, in memory", "Live › Board"], ["Alert when riders are on a bus whose GPS is silent, or when the device and riders disagree", "Operators swap buses, so the device may be in another bus. One action: \"Mark the device for a check\"; the operator gets an automatic message.", "S", "Working", "Live › Board"], ["Operators ordered by reliability", "An operator's report rate is stable (0.91 between two halves of the period). The 20 highest took 32% of later reports.", "S", "Not built", ""], ["One Saturday timetable from the biggest operators", "Saturday is the worst day (45 reports a day against 28) and the site lists it like a weekday.", "S, by hand", "Not built", ""]]], ["Operator (messages and an optional link)", [["Automatic messages, never a call: when a case opens, when a departure is hidden (and how to bring it back), and when its bus device is silent while riders are on board", "Nothing is asked of staff. Texts are in Albanian and need a native read.", "S", "Simulated: nothing is sent", "Cases › Team, Live › Board (\"Message to the operator\")"], ["Optional link, no login: runs, does not run that day, another time", "Operators do not edit their own timetables today (no sign of it in the change log). No answer is fine: silence never blocks anything.", "M", "Simulated", "Cases › Operator"], ["\"It runs\" has to be shown by a bus device or riders, not said", "Operators may not answer, or may not tell the truth.", "S", "Simulated: a rule in the link", "Cases › Operator"], ["Reason to track: tracked departures get \"Live\" and the top of the list", "Adoption is the real risk. redBus made tracking a condition for being listed and reports over 90% of its buses tracked. Chalo paid conductors to switch phone GPS on in a pilot, then moved to tracker boxes because phones went uncharged (S8).", "Policy", "Not built", ""], ["Their own numbers once a month", "How many people opened the departure and how many said it did not come.", "S", "Not built", ""]]], ["Bus device (in the bus)", [["A device that only sends its position. No start, no end, no trip to pick", "A departure that is driven cannot be faked in a message, and nothing is asked of the driver.", "M", "Working with simulated devices and a phone; not tried in a real bus", "Live › Bus device"], ["Our side works out the rest: which departure (matched by time, no trip id), when it left, where it is, standing still, off the usual road, arrival at every stop", "One source of truth with no human input.", "M", "Working", "Live › Bus device, Live › Board"], ["\"Has not left\": the bus is still at the station after its time", "Evidence, not a verdict: operators swap buses, so riders are still asked.", "S", "Working", "Live › Board"], ["Always on: a tracker box, or a phone on a charger for a trial", "A web page stops sending when the screen sleeps, so always-on needs a box: about €43 to 51 plus a SIM (S8). A phone uses about 5% battery per 20 minutes and under 100 KB (Transit app's figures). Size: at least 647 buses at 303 operators in Kosovo, a floor from the timetable. A pilot on the 5 most-reported operators needs at least 22 buses, €946 to €1,122 of boxes, and covers 15.5% of reports (S13).", "L", "Phone page working on this device; no box tried", "Live › Bus device (\"Try with this phone\")"], ["\"Not running today?\": one optional link, a second tap to confirm, and Undo", "The one human input, and nothing depends on it.", "S", "Working", "Live › Bus device"]]], ["Data (what the warehouse and the site need)", [["Each trip's operating days and validity dates", "The product has them, the warehouse does not. The public site's field for them (workingInterval) is always empty, so it needs Travel admin or an export (S11).", "S", "Not built", ""], ["Bring the site's stops and station coordinates into the warehouse", "The warehouse has station names only. The public site's own endpoints give stops in order with times, and station coordinates (S11). The real route has 16 stops; this build uses 5 from the site. Two site coordinates are wrong (Bushat, Komoran).", "S", "Not built; this build's 5 stops come from the site", ""], ["Real times at the stops in between, measured by bus devices", "The site's times between the ends are one copied template: the same minute offsets on all 5 of our buses that have them (S11). A bus device would be the first real measurement.", "M", "Working with simulated devices", "Live › Board (\"What gets written down today\")"], ["Save \"yes, it came\" with the trip id, and the minutes since departure with every report", "Both exist only in site tracking, matched by operator name and time.", "S", "Not built", ""], ["New tables: one row per departure and day (ran, real times, source), one per rider answer, one per road section and hour (travel time)", "Everything above writes to these.", "M", "In memory for now", "Live"], ["What was changed in each timetable edit", "The log says an edit happened, not what it was.", "S", "Not built", ""]]]];
+let cf = 'All';
+function changes() {
+  const kind = st => st.startsWith('Working') ? 'Working' : st.startsWith('Not') ? 'Not built' : 'Simulated', tagc = { Working: 'green', Simulated: 'orange', 'Not built': 'gray' };
+  const rest = st => st.startsWith(kind(st)) ? st.slice(kind(st).length).replace(/^[\s:;,(]+|\)$/g, '') : st;
+  const rows = CHANGES.flatMap(p => p[1]), count = k => k === 'All' ? rows.length : rows.filter(r => kind(r[3]) === k).length;
+  return [
+    head('What changes where', 'Every change the solution needs, grouped by the part of Travel it touches.'),
+    $('div', { class: 'adm-tabs', role: 'group', 'aria-label': 'Show', style: 'margin-bottom:20px' }, ['All', 'Working', 'Simulated', 'Not built'].map(k =>
+      $('button', { type: 'button', class: cf === k ? 'on' : false, 'aria-pressed': cf === k, onclick: () => { cf = k; render(); } }, k, $('small', { text: count(k) })))),
+    $('div', { class: 'ix-stack' }, CHANGES.map(([title, rows]) => { const rs = rows.filter(r => cf === 'All' || kind(r[3]) === cf);
+      return rs.length ? box(title,
+        table(['Change', 'Why', 'Size', 'Status'], rs.map(([c, w, z, st, where]) => $('tr', {},
+          $('td', { class: 'ix-w', style: 'width:35%', text: c }), $('td', { class: 'ix-w', text: w }), $('td', { style: 'white-space:nowrap', text: z }),
+          $('td', { class: 'ix-w', style: 'width:18%;min-width:160px' }, badge(tagc[kind(st)], kind(st)),
+            rest(st) ? $('span', { class: 'sub', style: 'margin-top:4px', text: cap(rest(st)) }) : null, where ? $('span', { class: 'sub', text: 'See ' + where }) : null))))) : null; })),
+    $('p', { class: 'adm-note', text: 'Size is an estimate. S is days, M a week or two, L more.' })];
+}
+// Line check: how good is our data for one line
+let lcF = 'Prizren', lcT = 'Prishtinë', lcO = '';
+const SINCE_MAY = { 'Prishtinë|Prizren': 858, 'Ferizaj|Gjilan': 475, 'Ferizaj|Prishtinë': 459, 'Gjilan|Prishtinë': 434, 'Mitrovicë|Prishtinë': 365, 'Pejë|Prishtinë': 303, 'Gjakovë|Prishtinë': 284, 'Prishtinë|Skënderaj': 274, 'Gjakovë|Pejë': 260, 'Istog|Prishtinë': 258, 'Gjakovë|Prizren': 173, 'Prishtinë|Rahovec': 172, 'Prizren|Suharekë': 141, 'Malishevë|Prishtinë': 140, 'Ferizaj|Viti': 130 };
+function lines() {
+  const all = [...D.cases, ...D.routes], places = [...new Set(all.flatMap(r => [r.frm, r.to]))].sort(), ops = [...new Set(all.map(r => r.op))].sort();
+  const mine = r => (!lcF || r.frm === lcF) && (!lcT || r.to === lcT) && (!lcO || r.op === lcO);
+  const cases = D.cases.filter(mine), routes = D.routes.filter(mine), loaded = routes.length > 0;
+  const deps = [...(loaded ? routes : []), ...cases.filter(c => !loaded || !RT[c.trip]).map(c => ({ trip: c.trip, dep: c.dep, op: c.op, bk: c.bk, frm: c.frm, to: c.to }))]
+    .filter((r, i, a) => a.findIndex(x => x.trip === r.trip) === i).sort((a, b) => a.dep.localeCompare(b.dep));
+  const withCase = new Set(cases.map(c => c.trip)), clear = deps.filter(r => !withCase.has(r.trip)).length;
+  const pr = lcF === 'Prizren' && lcT === 'Prishtinë' || lcF === 'Prishtinë' && lcT === 'Prizren';
+  const nAns = cases.reduce((s, c) => s + c.no + c.yes, 0), n12 = cases.reduce((s, c) => s + c.grid.reduce((a, b) => a + b, 0), 0);
+  const may = SINCE_MAY[[lcF, lcT].sort().join('|')];
+  const opts = (l, v) => [[v, 'Any'], ...l.map(p => [p, p])];
+  const swap = () => { [lcF, lcT] = [lcT, lcF]; };
+  const stat = (n, l) => $('div', { class: 'adm-stat ix-c' }, $('b', { text: nf(n) }), $('span', { text: l }));
+  const chk = (ok, t) => $('li', { style: 'padding:3px 0' }, $('span', { style: `display:inline-block;width:1.4em;font-weight:700;color:${ok ? '#1B7F3B' : '#B45309'}`, text: ok ? '✓' : '○' }), t);
+  const rows = deps.flatMap(r => { const cs = cases.filter(c => c.trip === r.trip), list = cs.length ? cs : [null];
+    return list.flatMap(c => [$('tr', {},
+      $('td', { class: 'num' }, $('time', { text: r.dep })),
+      $('td', {}, r.op, $('span', { class: 'sub' }, $('span', { class: r.bk ? 'ix-sold' : '', text: r.bk ? 'we sell it' : 'timetable only' }), lcF && lcT ? '' : ` · ${r.frm} → ${r.to}`)),
+      $('td', {}, c ? badge('orange', `${c.dates6} of ${DAY[c.dt].of} ${DAY[c.dt].many}`) : badge('green', 'no reports')),
+      $('td', {}, c ? bars(c) : ''),
+      $('td', {}, c ? $('button', { type: 'button', class: 'adm-btn ghost sm', 'data-k': 'mail', 'aria-expanded': mailOpen === key(c), onclick: () => { mailOpen = mailOpen === key(c) ? null : key(c); render(); }, text: mailOpen === key(c) ? 'Close email' : 'Email operator' }) : '')),
+      c && mailOpen === key(c) ? $('tr', {}, $('td', { colspan: 5 }, mailBox(c))) : null]); });
+  return [
+    head('Line check', 'Pick two places, or an operator, and see how good our data for that line is.'),
+    $('div', { class: 'adm-filter ix-team-f' }, sel('From', lcF, opts(places, ''), v => lcF = v), sel('To', lcT, opts(places, ''), v => lcT = v), sel('Operator', lcO, [['', 'All'], ...ops.map(o => [o, o])], v => lcO = v),
+      $('button', { type: 'button', class: 'adm-btn outline sm', 'data-k': 'swap', onclick: () => { swap(); render(); }, text: '⇄ Swap' }),
+      pr ? $('a', { class: 'adm-btn primary sm', href: 'staff.html#road', text: 'See the road live' }) : null),
+    $('div', { class: 'adm-stats ix-4' }, stat(deps.length, 'departures listed'), stat(cases.length, 'open cases'), stat(n12, 'reports, last 12 weeks'), stat(nAns, 'rider answers')),
+    !deps.length ? $('p', { class: 'adm-note', text: 'We have no departures or cases for this line.' }) : null,
+    deps.length && !loaded ? $('p', { class: 'adm-note', text: 'Only trips with reports are loaded for this line, so the full timetable is not counted.' }) : null,
+    box('How sure are we', $('ul', { style: 'list-style:none;margin:0;padding:12px 16px' },
+      chk(loaded, loaded ? `Timetable: ${deps.length} departures listed` : `Timetable: not loaded, only ${deps.length} trips with reports`),
+      chk(pr, pr ? 'Road: known (real road, OpenStreetMap)' : 'Road: not yet, learned from the first bus GPS runs'),
+      chk(pr, pr ? 'Stops: 5 stations + 1 place (Prishtina Mall)' : 'Stops: stations only'),
+      chk(false, 'Bus GPS: none yet (22-bus pilot)'),
+      chk(nAns > 0, `Rider answers: ${nf(nAns)}`),
+      $('li', { style: 'padding:8px 0 0;font-weight:600', text: loaded ? `${clear} of ${deps.length} departures have no open case` : `${cases.length} open cases among ${deps.length} trips with reports` }))),
+    may ? $('p', { class: 'adm-note' }, $('b', { text: `Reports since May: ${may}` }), ' (both directions) ', $('span', { class: 'ix-mut', style: 'font-size:12px;color:#6E6E6E', text: 'Source: warehouse dw_travel.user_feedback_daily, 08-05 to 06-12-2026' })) : null,
+    box('Departures on this line', deps.length ? table(['Time', 'Operator', 'Status', 'Last 12 weeks', ''], rows, 'ix-team') : $('p', { class: 'ix-empty', text: 'Nothing to list.' }))];
+}
+const TABS = { team: ['This week\'s cases', team, 'Cases'], rider: ['Rider page preview', rider, 'Cases'], operator: ['Operator link', operator, 'Cases'], lines: ['Line check', lines, 'Cases'], proof: ['Proof', proof, 'Evidence'], changes: ['What changes where', changes, 'Evidence'] };
+const NAV = [['Today', [['Live board', 'staff.html#board', 'board'], ['Road', 'staff.html#road', 'road']]],
+  ['Cases', [['This week\'s cases', '#team', 'team'], ['Rider page preview', '#rider', 'rider'], ['Operator link', '#operator', 'operator'], ['Line check', '#lines', 'lines']]],
+  ['Evidence', [['Proof', '#proof', 'proof'], ['What changes where', '#changes', 'changes']]]];
+// a hackathon rule: every page says what is not real
+const LEGAL = 'Trip Check, hackathon build. Reports and timetables are real, to 06-12-2026. Messages to operators, timetable edits and hides are not sent to Travel.';
+function render() {
+  if (!TABS[tab]) tab = 'team';
+  const fq = document.activeElement && document.activeElement.id === 'q' ? document.activeElement.selectionStart : -1;
+  document.getElementById('nav').replaceChildren(...NAV.flatMap(([g, items]) => [$('li', { class: 'adm-nav-group', text: g }),
+    ...items.map(([l, href, k]) => $('li', {}, $('a', { href, class: TABS[k] && tab === k ? 'on' : false, 'aria-current': TABS[k] && tab === k ? 'page' : false,
+      onclick: TABS[k] ? e => { e.preventDefault(); tab = k; history.replaceState(null, '', '#' + k); render(); window.scrollTo?.(0, 0); } : null }, SVG('a-' + k, 'ico'), l)))]));
+  document.getElementById('main').replaceChildren(...TABS[tab][1]().flat(9).filter(Boolean), $('p', { class: 'ix-legal', text: LEGAL }));
+  const cr = id => document.querySelector?.('#' + id); if (cr('crumb-c')) { cr('crumb-a').textContent = cr('crumb-b').textContent = TABS[tab][2]; cr('crumb-c').textContent = TABS[tab][0]; }
+  if (fq >= 0) { const q = document.querySelector?.('#q'); if (q) { q.focus(); q.setSelectionRange(fq, fq); } }
+  document.querySelector?.('[data-ok]')?.focus();
+  const sc = tab === 'rider' && document.querySelector?.('.ix-screen'), f = sc && sc.querySelector('[data-focus]');
+  if (f) { let p = f.previousElementSibling; while (p && !p.offsetHeight) p = p.previousElementSibling; // one visible card above the first asked (or hidden) departure
+    sc.scrollTop = 0; if (p && p.matches('.ix-trip')) sc.scrollTop = p.getBoundingClientRect().top - sc.getBoundingClientRect().top - 16; }
+  document.querySelector?.('.adm-nav a.on')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }); // narrow screens: keep the current item in view
+}
+addEventListener('hashchange', () => { tab = location.hash.slice(1); render(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && confirmC) { confirmC = null; render(); } });
+render();
+</script>
+</body>
+</html>

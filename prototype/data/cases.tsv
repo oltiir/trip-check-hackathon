@@ -1,0 +1,91 @@
+2200	wd	Prishtinë	Gjakovë	11:30	Bledi Bus	0	8	8	9	9	3	9	15	20	1,3,2,2,1,2,3,2,1,2,0,1	NULL
+3324	wd	Prishtinë	Pejë	17:20	Mendi	0	8	5	4	4	4	9	8	9	0,0,0,0,0,0,0,1,4,0,1,3	2026-12-07
+517	sun	Prizren	Prishtinë	13:45	Halimaj Reisen	1	3	3	3	3	2	8	7	13	0,1,1,1,0,2,0,0,3,1,0,4	NULL
+1795	sat	Prishtinë	Prizren	11:20	Sharri	1	4	3	2	1	3	6	5	8	0,2,0,0,0,0,1,0,0,2,1,2	NULL
+1935	wd	Gjilan	Ferizaj	13:20	Dritoni-Reisen	0	5	5	4	4	2	6	10	13	0,4,2,0,0,1,3,0,1,0,1,1	NULL
+12751	wd	Prizren	Prishtinë	17:10	Dardani SH.P.K	1	5	4	5	4	4	6	11	15	2,1,1,1,4,0,0,0,1,3,1,1	NULL
+23502	sun	Gjilan	Prishtinë	18:30	Dardani Tours SH.P.K	0	2	2	2	2	0	6	2	6	0,0,0,0,0,0,0,1,5,0,0,0	2026-12-03
+1911	sun	Prishtinë	Pejë	09:20	Deli Abazi	0	3	3	3	3	1	5	6	9	0,2,1,0,1,0,1,2,0,0,2,0	2026-12-01
+1942	sun	Prishtinë	Ferizaj	14:30	Dritoni-Reisen	0	5	5	4	3	2	5	5	5	0,0,0,0,0,0,1,1,1,1,1,0	2026-12-01
+3282	wd	Istog	Prishtinë	10:00	Berisha Impex	0	4	5	6	5	2	5	9	11	2,0,0,0,3,1,1,1,0,2,1,0	NULL
+9698	sat	Skënderaj	Prishtinë	13:00	Memi Reisen NTT	0	4	3	2	2	2	5	6	9	0,3,1,0,0,0,2,0,1,0,1,1	NULL
+23502	wd	Gjilan	Prishtinë	18:30	Dardani Tours SH.P.K	0	5	4	4	3	2	5	5	5	0,0,0,0,0,0,1,1,1,1,0,1	2026-12-03
+2	sun	Pejë	Prishtinë	11:20	Pranvera Tours	1	3	4	4	3	2	4	6	9	0,0,1,0,1,3,1,0,0,1,2,0	NULL
+155	wd	Istog	Prishtinë	16:00	Floriani	0	4	3	4	4	2	4	8	10	3,0,1,0,2,0,2,0,0,0,1,1	NULL
+919	wd	Prizren	Prishtinë	10:10	Didi Travel	0	4	3	4	4	3	4	8	10	0,1,0,2,3,0,1,0,0,1,1,1	NULL
+932	wd	Prishtinë	Malishevë	16:55	Didi Travel	0	3	5	4	4	1	4	5	6	0,0,0,0,0,2,3,0,0,0,1,0	NULL
+1500	sat	Prishtinë	Drenas	11:30	Lindi Turs	0	2	2	3	2	1	4	3	5	0,0,0,0,1,0,2,0,0,2,0,0	NULL
+1853	wd	Pjetërshticë	Prishtinë	10:10	Shala Trans	0	4	4	3	3	1	4	4	4	0,0,0,0,0,0,1,1,1,0,1,0	NULL
+1954	wd	Ferizaj	Gjilan	11:40	Dritoni-Reisen	0	4	3	5	4	2	4	9	9	1,1,1,0,2,0,1,0,1,1,0,1	NULL
+2949	sun	Prishtinë	Gjilan	16:00	Mimoza 93	0	2	2	2	1	1	4	3	5	1,0,0,0,0,0,3,0,0,1,0,0	NULL
+4809	sat	Gjilan	Ferizaj	12:40	Herolindi Komerc	0	2	2	2	1	1	4	3	5	0,1,0,0,0,0,1,0,0,3,0,0	NULL
+9896	sat	Prishtinë	Drenas	11:45	Kujtimi Tours	0	3	3	4	3	1	4	4	5	0,0,0,0,1,0,1,1,0,2,0,0	NULL
+10448	wd	Prishtinë	Gjakovë	14:30	Meti Tours	0	3	4	5	6	0	4	6	7	0,0,0,1,1,1,1,0,3,0,0,0	NULL
+12724	sat	Prizren	Prishtinë	14:50	Erlines	0	2	1	1	1	1	4	3	5	0,0,1,0,0,0,0,2,0,0,0,2	2026-12-07
+13329	wd	Prishtinë	Prizren	06:25	Atmaxha	1	4	6	6	6	1	4	7	7	0,0,0,0,1,2,1,0,2,0,1,0	NULL
+14836	sun	Pejë	Prishtinë	12:40	Berdyna Tours	1	3	3	4	3	2	4	6	7	0,0,1,0,1,1,0,2,0,1,0,1	NULL
+18736	sun	Gjilan	Prishtinë	11:30	Perparimi	0	3	2	2	1	2	4	4	6	0,0,2,0,0,0,0,1,0,1,0,2	NULL
+19354	wd	Prishtinë	Pejë	18:00	Pranvera Tours	1	4	4	2	1	3	4	5	5	1,0,0,0,0,0,0,1,0,1,2,0	NULL
+4	sun	Pejë	Prishtinë	15:40	Pranvera Tours	1	3	2	1	1	2	3	3	3	0,0,0,0,0,0,0,0,1,0,1,1	NULL
+160	wd	Pejë	Gjakovë	15:30	Gentonisi	0	3	2	2	2	1	3	3	3	0,0,0,0,0,0,1,1,0,0,0,1	NULL
+316	wd	Pejë	Mitrovicë	12:30	Agjensia Turistike Labinoti	0	3	1	0	0	3	3	4	4	0,1,0,0,0,0,0,0,0,0,1,2	NULL
+493	wd	Prishtinë	Rahovec	14:30	Mendi Tours	0	3	3	2	2	1	3	3	3	0,0,0,0,0,0,1,0,1,0,1,0	NULL
+917	sat	Prishtinë	Prizren	13:05	Didi Travel	0	2	1	0	1	2	3	3	4	0,0,0,1,0,0,0,0,0,0,1,2	2026-12-07
+1089	wd	Rahovec	Prishtinë	08:40	Shehu 2000	0	3	3	2	2	1	3	3	3	0,0,0,0,0,0,0,0,2,0,1,0	NULL
+1216	wd	Prishtinë	Gjakovë	12:30	Kushtrimi NM	0	3	3	2	1	2	3	3	3	0,0,0,0,0,0,0,0,1,1,1,0	NULL
+1438	sat	Prizren	Prishtinë	14:50	Shpejtimi	0	2	1	1	1	1	3	3	4	0,0,1,0,0,0,0,2,0,0,0,1	NULL
+1795	sun	Prishtinë	Prizren	11:20	Sharri	1	2	2	3	2	1	3	5	6	0,1,1,0,1,0,1,0,0,2,0,0	NULL
+1797	sun	Prizren	Prishtinë	14:05	Sharri	1	2	2	3	3	2	3	7	15	0,1,1,4,1,5,0,0,0,1,0,2	NULL
+1934	sat	Gjilan	Ferizaj	12:20	Dritoni-Reisen	0	3	2	2	1	2	3	3	3	0,0,0,0,0,0,0,0,1,1,0,1	NULL
+1939	wd	Prishtinë	Ferizaj	09:30	Dritoni-Reisen	0	3	2	2	2	1	3	5	5	0,0,2,0,0,0,1,1,0,0,0,1	NULL
+2198	wd	Prishtinë	Gjakovë	18:00	Bledi Bus	0	3	2	4	4	2	3	12	13	0,4,2,1,3,0,1,0,0,1,0,1	NULL
+2198	sat	Prishtinë	Gjakovë	18:00	Bledi Bus	0	2	2	2	2	1	3	3	4	0,0,0,1,0,0,1,0,0,2,0,0	NULL
+2510	wd	Prishtinë	Mitrovicë	07:45	Shkëndija	0	3	4	3	2	2	3	4	4	0,0,0,0,0,1,1,0,0,1,1,0	NULL
+2612	wd	Mitrovicë	Prishtinë	10:00	Aurela Tour	0	3	0	0	0	3	3	3	3	0,0,0,0,0,0,0,0,0,0,0,3	2026-12-07
+2787	sat	Prishtinë	Zaplluxhe	12:50	Erza Travel	0	2	1	1	1	1	3	3	4	0,0,1,0,0,0,0,2,0,0,0,1	2026-12-07
+2824	wd	Prishtinë	Gjilan	17:20	Egnatia	0	3	2	3	3	1	3	4	4	0,0,0,0,1,0,1,0,1,0,0,1	NULL
+2827	wd	Gjilan	Ferizaj	13:40	Egnatia	0	3	3	3	3	1	3	6	6	0,1,1,0,0,1,1,0,1,0,0,1	NULL
+2946	sun	Gjilan	Prishtinë	14:30	Mimoza 93	0	2	2	2	2	1	3	4	8	4,0,0,0,0,1,0,2,0,0,0,1	NULL
+2952	wd	Gjilan	Ferizaj	14:00	Mimoza 93	0	3	3	2	2	2	3	4	6	0,0,0,3,0,0,0,0,1,1,1,0	NULL
+3252	wd	Istog	Prishtinë	12:30	Bala	0	3	1	1	0	3	3	5	5	0,0,2,0,0,0,0,0,0,1,0,2	NULL
+4917	sun	Prishtinë	Ferizaj	07:45	Endriti Sh.P.K	0	2	2	1	1	1	3	3	4	1,0,0,0,0,0,0,2,0,0,1,0	NULL
+4921	wd	Prishtinë	Ferizaj	12:30	Endriti Sh.P.K	0	3	3	2	2	2	3	6	6	1,0,1,1,0,0,0,0,1,1,1,0	NULL
+5668	wd	Prishtinë	Skënderaj	14:15	Bajriqi	0	3	3	2	2	1	3	4	4	0,1,0,0,0,0,1,0,1,0,1,0	NULL
+7271	wd	Malishevë	Prizren	11:15	Lindi	0	3	2	3	2	2	3	5	6	0,1,0,0,2,0,0,1,0,1,0,1	NULL
+7321	sun	Malishevë	Prishtinë	13:00	Korabi Tours	0	3	3	3	2	2	3	5	5	0,0,1,0,0,1,1,0,0,1,0,1	NULL
+9689	wd	Pejë	Prishtinë	15:20	Bashkimi Turist	0	3	3	3	2	1	3	3	3	0,0,0,0,0,0,0,1,1,1,0,0	2026-11-19
+14250	sat	Gjilan	Prishtinë	08:10	Bleri Travel	1	3	2	2	2	1	3	3	3	0,0,0,0,0,0,1,0,1,0,0,1	NULL
+14251	sat	Gjilan	Prishtinë	11:10	Bleri Travel	1	2	1	1	1	1	3	2	3	0,0,0,0,0,0,0,0,1,0,0,2	NULL
+14833	sun	Pejë	Prishtinë	07:00	Berdyna Tours	1	2	1	1	1	1	3	3	4	1,0,0,0,0,0,0,0,1,0,0,2	NULL
+16934	wd	Shtime	Prishtinë	14:30	Titi Tours	0	3	2	2	2	1	3	3	3	0,0,0,0,0,0,1,1,0,0,0,1	NULL
+17445	sun	Prishtinë	Ferizaj	13:15	Erdi Tours	0	3	3	3	4	1	3	7	10	1,0,1,4,1,0,1,0,1,0,1,0	2026-12-01
+153	sat	Prishtinë	Istog	18:30	Floriani	0	2	2	1	1	1	2	2	2	0,0,0,0,0,0,0,0,1,0,1,0	NULL
+371	sun	Prishtinë	Ferizaj	18:45	Ballkani	0	2	1	1	1	1	2	4	4	0,1,1,0,0,0,0,1,0,0,0,1	NULL
+525	sun	Pejë	Gjakovë	09:45	Halimaj Reisen	1	2	2	1	1	1	2	2	2	0,0,0,0,0,0,1,0,0,0,1,0	NULL
+583	sun	Gjakovë	Pejë	08:15	Erblini	0	2	1	1	1	1	2	2	2	0,0,0,0,0,0,1,0,0,0,0,1	NULL
+980	sun	Prishtinë	Prizren	09:05	Fidani Tours	0	2	2	1	1	1	2	2	2	0,0,0,0,0,0,0,0,1,0,1,0	NULL
+1434	sun	Prishtinë	Prizren	16:10	Shpejtimi	1	2	1	1	2	1	2	4	5	0,2,0,1,0,0,1,0,0,0,0,1	2026-11-20
+1435	sat	Prishtinë	Prizren	17:15	Shpejtimi	0	2	1	1	1	1	2	3	3	0,0,1,0,0,0,0,0,1,0,0,1	NULL
+1942	sat	Prishtinë	Ferizaj	14:30	Dritoni-Reisen	0	2	2	1	1	1	2	2	2	0,0,0,0,0,0,0,0,1,0,1,0	2026-12-01
+2073	sat	Prishtinë	Ferizaj	13:00	Arbeni Tours	0	2	2	2	1	1	2	2	2	0,0,0,0,0,0,0,1,0,1,0,0	NULL
+2123	sun	Gjakovë	Prishtinë	18:00	Armend Tours	0	2	1	1	2	1	2	3	3	0,0,0,1,0,0,1,0,0,0,0,1	NULL
+2537	sun	Prishtinë	Mitrovicë	18:45	Arena Travel	0	2	1	1	0	2	2	2	2	0,0,0,0,0,0,0,0,0,1,0,1	NULL
+2541	sat	Prishtinë	Mitrovicë	08:15	Blendi Reisen	0	2	3	3	2	1	2	3	3	0,0,0,0,0,1,1,0,0,1,0,0	NULL
+2542	sun	Prishtinë	Mitrovicë	10:45	Blendi Reisen	0	2	2	2	1	1	2	3	3	0,0,1,0,0,0,0,1,0,1,0,0	NULL
+2729	sat	Drenas	Prishtinë	09:45	Albi Tours	0	2	2	2	2	0	2	2	2	0,0,0,0,0,0,1,1,0,0,0,0	NULL
+2822	sun	Gjilan	Prishtinë	16:50	Egnatia	0	2	1	1	1	2	2	4	4	1,0,0,0,1,0,0,0,0,0,1,1	NULL
+2945	sun	Gjilan	Prishtinë	10:30	Mimoza 93	0	2	2	1	0	2	2	3	3	0,1,0,0,0,0,0,0,0,1,1,0	NULL
+2972	sat	Ferizaj	Gjilan	11:20	Mimoza 93	0	2	3	3	2	1	2	4	5	0,2,0,0,0,1,0,1,0,1,0,0	NULL
+4813	sat	Ferizaj	Gjilan	14:20	Herolindi Komerc	0	2	1	1	1	2	2	4	4	1,0,0,1,0,0,0,0,0,1,0,1	NULL
+4932	sat	Viti	Ferizaj	10:20	Endriti Sh.P.K	0	2	2	1	1	1	2	2	2	0,0,0,0,0,0,0,0,1,0,1,0	NULL
+4934	sun	Viti	Ferizaj	15:15	Endriti Sh.P.K	0	2	1	1	1	1	2	2	2	0,0,0,0,0,0,1,0,0,0,0,1	NULL
+4939	sat	Viti	Ferizaj	20:30	Endriti Sh.P.K	0	2	2	2	2	0	2	2	2	0,0,0,0,0,0,0,1,1,0,0,0	NULL
+4986	sun	Ferizaj	Prishtinë	08:00	Endriti Sh.P.K	0	2	2	2	2	1	2	3	3	0,0,0,0,0,1,0,1,0,0,0,1	NULL
+4989	sun	Ferizaj	Prishtinë	14:00	Endriti Sh.P.K	0	2	2	2	2	1	2	3	4	0,0,0,0,0,2,0,1,0,0,0,1	2026-12-07
+9695	sat	Prishtinë	Skënderaj	15:15	Memi Reisen NTT	0	2	1	1	1	1	2	2	2	0,0,0,0,0,0,0,1,0,0,0,1	NULL
+9697	sat	Skënderaj	Prishtinë	08:40	Memi Reisen NTT	0	2	2	2	2	0	2	4	4	1,1,0,0,0,0,1,1,0,0,0,0	NULL
+10342	sat	Prishtinë	Ferizaj	14:15	Medina	0	2	2	1	1	1	2	2	2	0,0,0,0,0,0,1,0,0,0,1,0	NULL
+12751	sun	Prizren	Prishtinë	17:10	Dardani SH.P.K	1	2	2	1	1	1	2	3	4	0,0,2,0,0,0,1,0,0,0,1,0	NULL
+13329	sat	Prishtinë	Prizren	06:25	Atmaxha	1	2	2	2	2	0	2	2	2	0,0,0,0,0,0,0,1,1,0,0,0	NULL
+14828	sun	Prishtinë	Pejë	09:00	Berdyna Tours	1	2	2	3	4	0	2	4	4	0,0,0,1,1,0,1,1,0,0,0,0	NULL
+18801	sat	Prishtinë	Prizren	10:35	Bres Turs	1	2	2	1	1	2	2	3	3	0,0,0,1,0,0,0,0,0,1,1,0	NULL
