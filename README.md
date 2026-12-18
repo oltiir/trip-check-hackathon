@@ -5,13 +5,15 @@ Built by Olti Ramadani with Claude Code.
 
 Riders follow our timetable to the station and the bus does not come. Since May they pressed "my bus did not come" **14,802 times**, and there was no way to tell which reports to trust or what to do with them. Trip Check turns those reports into a short weekly list for staff and, once buses send their position, shows riders whether each bus is really coming.
 
-▶ **Watch first:** [`media/story.mp4`](media/story.mp4) (2 min, one real case) · [`media/demo.mp4`](media/demo.mp4) (plain click-through of the prototype)
+**Status:** working prototype on real Travel data. Go-live agreed with the Travel team on 13 Dec 2026; step 1 needs no new code.
+
+▶ **Watch:** [`media/story.mp4`](media/story.mp4) (2 min, one real case) · [`media/demo.mp4`](media/demo.mp4) (click-through of the prototype)
 
 <p align="center">
   <img src="screenshots/phone-live-map.png" width="300" alt="Live map on a phone: the next bus to the rider's stop, 5 min late, its stops and arrival time">
   &nbsp;&nbsp;
   <img src="screenshots/phone-results.png" width="300" alt="Travel results on a phone with a live status on each departure">
-  <br><em>What a rider sees on the phone: the live map of every bus on the route, and the timetable with a live status on each departure.</em>
+  <br><em>What a rider sees: every bus on the route on a live map, and the timetable with a live status on each departure.</em>
 </p>
 
 ## What the data showed
@@ -33,7 +35,9 @@ All from the Travel data warehouse (`dw_travel`, read-only, counts per trip and 
 
 Three rules behind it: **GPS is the truth** (a device in the bus; riders only as fallback), **staff only approve** (the logic proposes, nobody is told to call anyone), **no fix waits for an operator**.
 
-### On the phone
+## Screens
+
+### For riders
 
 <p align="center">
   <img src="screenshots/phone-trip-details.png" width="250" alt="Trip details: where I am waiting, report heavy traffic or an accident, bus state live 5 min late from the bus device">
@@ -44,39 +48,69 @@ Three rules behind it: **GPS is the truth** (a device in the bus; riders only as
   <br><em>Trip details with road reports from riders · where the bus is, stop by stop · a bus with no device says so plainly instead of guessing.</em>
 </p>
 
-### Screens
-
 ![Live map, full screen: every bus on the route, the next one to the rider's stop with its stops and arrival time](screenshots/live-map-fullscreen.png)
-*The live map full screen on desktop: every bus on the route, and the one that reaches your stop next.*
+*The live map full screen: every bus on the route, and the one that reaches your stop next.*
+
+![Rider page on desktop: Travel's results page with a live status on each departure and the buses on the road](screenshots/rider-page.png)
+*Travel's own results page with Trip Check added: a live status on each departure and "Buses on the road now".*
+
+### For Travel staff
 
 | | |
 |---|---|
-| ![Rider page](screenshots/rider-page.png) Rider page (desktop) | ![Weekly cases](screenshots/weekly-cases.png) Weekly cases (staff) |
-| ![Live board](screenshots/live-board.png) Live board (staff) | ![Proof](screenshots/proof.png) Proof from real data |
-| ![Road](screenshots/road.png) Road view (staff) | ![Driver link](screenshots/driver-link.png) Driver link (one button) |
+| ![Weekly cases](screenshots/weekly-cases.png) **Weekly cases:** the trips riders keep reporting, with one recommended action each | ![Live board](screenshots/live-board.png) **Live board:** today's departures and their best proof; staff only approve |
+| ![Road](screenshots/road.png) **Road:** the buses, slower sections and rider reports on the map | ![Proof](screenshots/proof.png) **Proof:** the rule replayed on 16 weeks of real reports |
+
+### For drivers
+
+<p align="center">
+  <img src="screenshots/driver-link.png" width="280" alt="Driver page: one bus, on the road 9 min late, matched automatically to the 13:45 departure">
+  <br><em>One link per bus, one Start button. The phone only sends its position; the server matches it to the 13:45 departure by itself.</em>
+</p>
+
+## How it works
+
+- **Stack:** one Python file (`server.py`, standard library only) and plain JavaScript pages. No build step, no dependencies to install, no keys. Leaflet for the map.
+- **Live part:** a bus device (or a driver's phone) only sends its position. The server finds which departure it is, when it left, where it is on the route, how late it is and the arrival time at each stop, using the traffic measured by the bus ahead. With no device, riders' answers and a rider's phone on board fill in.
+- **Cases:** `build.py` turns the warehouse exports in `data/` into the weekly case list and checks the totals. The SQL behind every export is in [`data/queries.sql`](prototype/data/queries.sql).
+- **Tests:** `python3 server.py --test` drives the live logic; `node test.js .` clicks through the cases page. Details in [`prototype/README.md`](prototype/README.md).
+
+```
+media/          the 2 videos
+screenshots/    the pictures in this README
+prototype/      the working app
+  server.py     live server: GPS, matching, delays, arrival times
+  app.js        rider, staff, driver and demo pages
+  index.html    weekly cases and proof (data from data.js, built by build.py)
+  data/         warehouse exports and queries.sql
+  travel/       saved copy of Travel's results page (base of the rider page)
+```
 
 ## Run it
 
-Needs Python 3 (tests need Node). No install, no keys. The map needs internet.
+Needs Python 3 (tests need Node). The map needs internet.
 
 ```
 cd prototype
 python3 server.py
 ```
 
-Then open http://127.0.0.1:8770/rider.html, `staff.html`, `driver.html` and `demo.html` (the remote control for the demo clock, buses and riders). To see the live map, press **Map of all buses** on the rider page, then **Demo: put 3 real trips on the road**. For the phone view, make the window narrow or open `rider.html?where=mall&rider=viewer`. `prototype/index.html` (cases and proof) also opens straight from the file. Details and tests: [`prototype/README.md`](prototype/README.md).
+1. Open http://127.0.0.1:8770/rider.html.
+2. Press **Map of all buses**, then **Demo: put 3 real trips on the road**.
+3. For the phone view, make the window narrow or open `rider.html?where=mall&rider=viewer`.
+4. Staff: `staff.html`. Driver: `driver.html`. Demo remote control (clock, buses, riders): `demo.html`.
 
 ## Real vs simulated
 
 - **Real:** the 91 cases and their history, operators, routes, times, the replays and tests above, rider answers from site tracking, stops and coordinates from Travel's public site.
-- **Simulated:** everything live — the clock, the bus devices, demo riders, traffic. No bus has a device yet. Operator messages are a mock: nothing is sent.
+- **Simulated:** everything live (the clock, the bus devices, demo riders, traffic). No bus has a device yet. Operator messages are a mock: nothing is sent.
 - Nothing was written to any live system.
 
 ## Money, honestly
 
 - Wrong times cost under **€100 a month** in measurable losses today, so **no euro gain is claimed**. The value is trust: riders need reliable times before Kosovo bookings and a Travel app can grow (brief 9).
-- Costs: about **8 developer-weeks** for the rider row, device feed and driver page; a device trial on the 5 most-reported operators (22+ buses) at **€946–1,122**; about **€200 a month** to run.
-- First measured effect comes from a 4-week holdout: half of the repeatedly reported weekend departures acted on, half left alone.
+- Costs: about **8 developer-weeks** for the rider status, device feed and driver page; a device trial on the 5 most-reported operators (22+ buses) at **€946–1,122**; about **€200 a month** to run.
+- The first measured effect comes from a 4-week holdout: half of the repeatedly reported weekend departures acted on, half left alone.
 
 ## Go-live plan
 
@@ -84,9 +118,9 @@ Agreed with the Travel team on 13 Dec 2026 (owner to be confirmed).
 
 1. **Week 1, no new code:** staff use the weekly case list and change operating days in Travel admin.
 2. **Weeks 1–4:** holdout test; every hide stays a staff click until the test shows automatic hiding is right often enough.
-3. **Then:** the rider status row, device feed and driver page; devices on the 5 most-reported operators.
+3. **Then:** the rider status, device feed and driver page; devices on the 5 most-reported operators.
 
 ## Data and code used
 
-- Data: `dw_travel` (`user_feedback_daily`, `user_feedback_reason_daily`, `trip_timetable_updates`, `lines`, `operators`, `bus_orders`), site tracking, Travel's public pages, the Prishtina bus station departure table. Every query: [`prototype/data/queries.sql`](prototype/data/queries.sql).
-- Existing code: `prototype/travel/` is a saved copy of Travel's own results page (base of the rider page); Leaflet 1.9.4; OpenStreetMap tiles. Everything else was written during the hackathon.
+- **Data:** `dw_travel` (`user_feedback_daily`, `user_feedback_reason_daily`, `trip_timetable_updates`, `lines`, `operators`, `bus_orders`), site tracking, Travel's public pages, the Prishtina bus station departure table.
+- **Existing code:** `prototype/travel/` is a saved copy of Travel's own results page; Leaflet 1.9.4; OpenStreetMap tiles. Everything else was written during the hackathon.
