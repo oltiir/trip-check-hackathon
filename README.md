@@ -48,7 +48,40 @@ All from the Travel data warehouse (`dw_travel`, read-only, counts per trip and 
 
 Three rules behind it: **GPS is the truth** (a device in the bus; riders only as fallback), **staff only approve** (the logic proposes, nobody is told to call anyone), **no fix waits for an operator**.
 
-## Screens
+## Before any bus device: riders' reports only
+
+No bus sends its position here: riders are the only source. They say which bus they are taking, whether it came, and can lend their phone on board. Staff work from the weekly cases. Real trips; the riders are simulated.
+
+**How we know someone is on the bus:** they tap "I am on it" when we ask at the bus time, or "Came on time" / "Came late" afterwards. If they also share their location, their phone moves along the route and becomes the bus on the map for everyone; points off the route are ignored, and sharing stops by itself at the last stop.
+
+### The rider: Ana waits at Suharekë for the 14:53 Sharri, Ben waits at Lipjan
+
+<table>
+<tr><td valign="top" width="33%"><img src="screenshots/before-devices/rider-01-40-min-before-no-button-yet.png" width="250" alt="40 min before: her 14:53 has no I am taking this bus yet (the earlier buses do)"><br><sub><b>40 min before:</b> her 14:53 has no "I am taking this bus" yet (the earlier buses do)</sub></td><td valign="top" width="33%"><img src="screenshots/before-devices/rider-02-30-min-before-i-am-taking-this-bus.png" width="250" alt="30 min before: I am taking this bus appears"><br><sub><b>30 min before:</b> "I am taking this bus" appears</sub></td><td valign="top" width="33%"><img src="screenshots/before-devices/rider-03-are-you-taking-this-bus.png" width="250" alt="One confirm: we will ask her one question at 14:53"><br><sub><b>One confirm:</b> we will ask her one question at 14:53</sub></td></tr>
+<tr><td valign="top" width="33%"><img src="screenshots/before-devices/rider-04-you-are-taking-it-we-ask-at-14-53.png" width="250" alt="Noted. Nothing to do until the bus time"><br><sub><b>Noted.</b> Nothing to do until the bus time</sub></td><td valign="top" width="33%"><img src="screenshots/before-devices/rider-05-departure-time-is-the-bus-here.png" width="250" alt="At 14:53: is the bus here? I am on it or Not here yet"><br><sub><b>At 14:53:</b> is the bus here? "I am on it" or "Not here yet"</sub></td><td valign="top" width="33%"><img src="screenshots/before-devices/rider-06-i-am-on-it-seen-by-riders.png" width="250" alt="I am on it: the bus now shows Seen by riders to everyone"><br><sub><b>"I am on it":</b> the bus now shows "Seen by riders" to everyone</sub></td></tr>
+<tr><td valign="top" width="33%"><img src="screenshots/before-devices/rider-07-on-the-bus-share-location-until-i-get-off.png" width="250" alt="On board, no GPS in the bus: she can share her location until she gets off (optional)"><br><sub><b>On board, no GPS in the bus:</b> she can share her location until she gets off (optional)</sub></td><td valign="top" width="33%"><img src="screenshots/before-devices/rider-08-sharing-her-phone-is-the-bus-on-the-map.png" width="250" alt="Sharing: her phone is now the bus on the map"><br><sub><b>Sharing:</b> her phone is now the bus on the map</sub></td><td valign="top" width="33%"><img src="screenshots/before-devices/rider-09-ben-at-lipjan-sees-it-coming.png" width="250" alt="Ben at Lipjan sees it coming, expected 15:43"><br><sub><b>Ben at Lipjan</b> sees it coming, expected 15:43</sub></td></tr>
+<tr><td valign="top" width="33%"><img src="screenshots/before-devices/rider-10-ben-at-lipjan-live-map-from-a-riders-phone.png" width="250" alt="Ben's map: the position comes from a rider's phone"><br><sub><b>Ben's map:</b> the position comes from a rider's phone</sub></td><td valign="top" width="33%"><img src="screenshots/before-devices/rider-11-not-here-yet-counts-as-late.png" width="250" alt="Not here yet counts as late, not as did not come; we ask again at 15:08"><br><sub><b>"Not here yet"</b> counts as late, not as "did not come"; we ask again at 15:08</sub></td><td valign="top" width="33%"><img src="screenshots/before-devices/rider-12-ben-at-lipjan-sees-riders-waiting.png" width="250" alt="Ben at Lipjan sees Riders waiting: someone at Suharekë still waits"><br><sub><b>Ben at Lipjan</b> sees "Riders waiting": someone at Suharekë still waits</sub></td></tr>
+<tr><td valign="top" width="33%"><img src="screenshots/before-devices/rider-13-after-departure-did-it-come-in-the-end.png" width="250" alt="After the time: did it come in the end? Four answers"><br><sub><b>After the time:</b> did it come in the end? Four answers</sub></td><td valign="top" width="33%"><img src="screenshots/before-devices/rider-14-came-late-about-how-late.png" width="250" alt="Came late: about how late?"><br><sub><b>Came late:</b> about how late?</sub></td><td valign="top" width="33%"><img src="screenshots/before-devices/rider-15-another-bus-came-which-one.png" width="250" alt="Another bus came: which one? (buses within an hour)"><br><sub><b>Another bus came:</b> which one? (buses within an hour)</sub></td></tr>
+<tr><td valign="top" width="33%"><img src="screenshots/before-devices/rider-16-never-came-counted.png" width="250" alt="Never came: counted as did not come"><br><sub><b>Never came:</b> counted as "did not come"</sub></td><td valign="top" width="33%"><img src="screenshots/before-devices/rider-17-ben-at-lipjan-did-not-come-next-bus.png" width="250" alt="Two riders said it never came: Ben at Lipjan is told and offered the next bus"><br><sub><b>Two riders said it never came:</b> Ben at Lipjan is told and offered the next bus</sub></td><td valign="top" width="33%"><img src="screenshots/before-devices/rider-18-later-the-question-waits-under-previous-lines.png" width="250" alt="No answer yet: the question waits under Previous lines. Silence never counts as did not come"><br><sub><b>No answer yet:</b> the question waits under "Previous lines". Silence never counts as "did not come"</sub></td></tr>
+</table>
+
+### Travel staff: the weekly cases
+
+<table>
+<tr><td valign="top" width="50%"><img src="screenshots/before-devices/staff-1-needs-your-ok.png" width="420" alt="Needs your OK: one trip on one kind of day, how many days riders reported it, and the chance it repeats"><br><sub><b>Needs your OK:</b> one trip on one kind of day, how many days riders reported it, and the chance it repeats</sub></td><td valign="top" width="50%"><img src="screenshots/before-devices/staff-2-email-operator.png" width="420" alt="Email operator: a ready email in Albanian to copy and send through Atlas, or call"><br><sub><b>Email operator:</b> a ready email in Albanian to copy and send through Atlas, or call</sub></td></tr>
+<tr><td valign="top" width="50%"><img src="screenshots/before-devices/staff-3-hide-confirm.png" width="420" alt="Hide on Sundays: one confirm; on a trip we sell, ticket sales stop too"><br><sub><b>Hide on Sundays:</b> one confirm; on a trip we sell, ticket sales stop too</sub></td><td valign="top" width="50%"><img src="screenshots/before-devices/staff-4-hidden-with-undo.png" width="420" alt="Hidden from riders, with Undo"><br><sub><b>Hidden from riders,</b> with Undo</sub></td></tr>
+</table>
+
+The 13:45 Halimaj Reisen (riders reported it on 3 of the last 6 Sundays) on the rider page:
+
+<table>
+<tr><td valign="top" width="50%"><img src="screenshots/before-devices/sunday-before-hide.png" width="250" alt="Sunday, before: 8 departures, the 13:45 Halimaj Reisen among them"><br><sub><b>Sunday, before:</b> 8 departures, the 13:45 Halimaj Reisen among them</sub></td><td valign="top" width="50%"><img src="screenshots/before-devices/sunday-after-hide.png" width="250" alt="Sunday, after one staff click: the 13:45 is not listed"><br><sub><b>Sunday, after one staff click:</b> the 13:45 is not listed</sub></td></tr>
+</table>
+
+![Being watched](screenshots/before-devices/staff-5-being-watched.png)
+*Being watched: the other 81 cases, where riders are asked and timetable edits are checked.*
+
+## Screens with bus devices
 
 ### For riders
 
